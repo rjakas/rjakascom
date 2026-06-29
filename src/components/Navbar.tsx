@@ -2,6 +2,34 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Github, Menu, X, ChevronDown } from 'lucide-react';
 
+type NavItem = {
+  label: string;
+  desc?: string;
+  href?: string;
+  color?: string;
+  children?: NavItem[];
+};
+
+type NavLink =
+  | {
+      label: string;
+      href: string;
+      dropdown?: never;
+      ref?: never;
+      open?: never;
+      setOpen?: never;
+      items?: never;
+    }
+  | {
+      label: string;
+      href?: never;
+      dropdown: true;
+      ref: React.RefObject<HTMLDivElement | null>;
+      open: boolean;
+      setOpen: (open: boolean) => void;
+      items: NavItem[];
+    };
+
 function getPageMode(pathname: string): 'order' | 'chaos' | 'neutral' {
   if (pathname === '/services' || pathname === '/contact') return 'order';
   if (pathname === '/chaos') return 'chaos';
@@ -31,7 +59,7 @@ export default function Navbar() {
   const servicesRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
 
-  const navLinks = [
+  const navLinks: NavLink[] = [
     {
       label: 'Services',
       dropdown: true,
@@ -39,8 +67,29 @@ export default function Navbar() {
       open: servicesOpen,
       setOpen: setServicesOpen,
       items: [
-        { label: 'Order', desc: 'Consultancy', href: '/services', color: 'bright-blue' },
-        { label: 'Chaos', desc: 'Open Source', href: '/chaos', color: 'chaos-amber' },
+        {
+          label: 'Order',
+          desc: 'Build it so it lasts',
+          href: '/services/order',
+          color: 'bright-blue',
+          children: [
+            { label: 'foundations & Architecture', href: '/services/order/foundations-and-architecture' },
+            { label: 'Governance & Compliance', href: '/services/order/governance-and-compliance' },
+            { label: 'Delivery & Operations', href: '/services/order/delivery-and-operations' },
+            { label: 'Visibility & Control', href: '/services/order/visibility-and-control' },
+            { label: 'Organizational Design', href: '/services/order/organizational-design' }
+          ],
+        },
+        { label: 'Chaos',
+          desc: 'Break it before your customer does',
+          href: '/services/chaos', 
+          color: 'chaos-amber', 
+          children: [
+            { label: 'Break & Discovery', href: '/services/chaos/break-and-discovery' },
+            { label: 'Shadow & Sprawl Audits', href: '/services/chaos/shadow-and-sprawl-audits' },
+            { label: 'Rapid Experimentation', href: '/services/chaos/rapid-experimentation' }
+          ]
+        },
       ],
     },
     { label: 'Open Source', href: '/open-source' },
@@ -141,7 +190,7 @@ export default function Navbar() {
               link.dropdown ? (
                 <div
                   key={link.label}
-                  ref={link.ref as React.RefObject<HTMLDivElement>}
+                  ref={link.ref}
                   className="relative"
                 >
                   <button
@@ -154,26 +203,39 @@ export default function Navbar() {
                     />
                   </button>
                   {link.open && (
-                    <div className="absolute top-full mt-2 bg-deep-blue border border-white/10 rounded-lg shadow-xl py-2 min-w-[180px]">
+                    <div className="absolute top-full mt-2 bg-deep-blue border border-white/10 rounded-lg shadow-xl py-2 min-w-[280px]">
                       {link.items?.map((item) => (
-                        <Link
-                          key={item.label}
-                          to={item.href}
-                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 transition-colors"
-                          onClick={() => link.setOpen(false)}
-                        >
-                          {'color' in item && item.color ? (
-                            <span
-                              className={`w-2 h-2 rounded-full bg-${item.color}`}
-                            />
-                          ) : null}
-                          <div>
-                            <div className="text-sm text-white">{item.label}</div>
-                            {'desc' in item && item.desc ? (
-                              <div className="text-xs text-white/40">{item.desc}</div>
+                        <div key={item.label}>
+                          <Link
+                            to={item.href ?? '/'}
+                            className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 transition-colors"
+                            onClick={() => link.setOpen(false)}
+                          >
+                            {item.color ? (
+                              <span className={`w-2 h-2 rounded-full bg-${item.color}`} />
                             ) : null}
-                          </div>
-                        </Link>
+                            <div>
+                              <div className="text-sm text-white">{item.label}</div>
+                              {item.desc ? (
+                                <div className="text-xs text-white/40">{item.desc}</div>
+                              ) : null}
+                            </div>
+                          </Link>
+                          {item.children && item.children.length > 0 && (
+                            <div className="border-l border-white/10 ml-6 mr-2 mb-1">
+                              {item.children.map((child) => (
+                                <Link
+                                  key={child.label}
+                                  to={child.href ?? '/'}
+                                  className="block px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors rounded"
+                                  onClick={() => link.setOpen(false)}
+                                >
+                                  {child.label}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   )}
