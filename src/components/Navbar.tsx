@@ -52,12 +52,14 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  const [opensourceOpen, setOpensourceOpen] = useState(false);
   const [logoText, setLogoText] = useState('rjakas');
-  const [scrambledOnce, setScrambledOnce] = useState(false);
+  const [isHoveringLogo, setIsHoveringLogo] = useState(false);
   const location = useLocation();
   const mode = getPageMode(location.pathname);
   const servicesRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
+  const opensourceRef = useRef<HTMLDivElement>(null);
 
   const navLinks: NavLink[] = [
     {
@@ -69,7 +71,7 @@ export default function Navbar() {
       items: [
         {
           label: 'Order',
-          desc: 'Build it so it lasts',
+          desc: 'Boring and stable',
           href: '/services/order',
           color: 'bright-blue',
           children: [
@@ -81,7 +83,7 @@ export default function Navbar() {
           ],
         },
         { label: 'Chaos',
-          desc: 'Break it before your customer does',
+          desc: 'Chaotic, fast but revealing',
           href: '/services/chaos', 
           color: 'chaos-amber', 
           children: [
@@ -92,7 +94,25 @@ export default function Navbar() {
         },
       ],
     },
-    { label: 'Open Source', href: '/open-source' },
+    {
+      label: 'Open Source',
+      dropdown: true,
+      ref: opensourceRef,
+      open: opensourceOpen,
+      setOpen: setOpensourceOpen,
+      items: [
+        { label: 'x',
+          href: '/open-source', 
+          desc: 'Code for building and maintaing',
+          color: 'bright-blue',
+        },
+        { label: 'y',
+          href: '/open-source/contributions' ,
+          desc: 'Breaking',
+          color: 'chaos-amber',
+        },
+      ],
+    },
     {
       label: 'Resources',
       dropdown: true,
@@ -101,8 +121,7 @@ export default function Navbar() {
       setOpen: setResourcesOpen,
       items: [
         { label: 'Documentation', href: '/resources' },
-        { label: 'Slack Community', href: '/resources' },
-        { label: 'Links', href: '/resources' },
+        { label: 'Blog', href: '/resources' },
       ],
     },
     { label: 'About', href: '/about' },
@@ -119,6 +138,7 @@ export default function Navbar() {
     setMobileOpen(false);
     setServicesOpen(false);
     setResourcesOpen(false);
+    setOpensourceOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -129,28 +149,27 @@ export default function Navbar() {
       if (resourcesRef.current && !resourcesRef.current.contains(e.target as Node)) {
         setResourcesOpen(false);
       }
+      if (opensourceRef.current && !opensourceRef.current.contains(e.target as Node)) {
+        setOpensourceOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClick);
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
-  const handleLogoHover = () => {
-    if (scrambledOnce) return;
-    setScrambledOnce(true);
-    let count = 0;
+  useEffect(() => {
+    if (!isHoveringLogo) {
+      setLogoText('rjakas');
+      return;
+    }
+
+    setLogoText(scrambleText('rjakas'));
     const interval = setInterval(() => {
       setLogoText(scrambleText('rjakas'));
-      count++;
-      if (count >= 4) {
-        clearInterval(interval);
-        setLogoText('rjakas');
-      }
     }, 50);
-    setTimeout(() => {
-      clearInterval(interval);
-      setLogoText('rjakas');
-    }, 200);
-  };
+
+    return () => clearInterval(interval);
+  }, [isHoveringLogo]);
 
   const dotColor =
     mode === 'order' ? 'bg-bright-blue' : mode === 'chaos' ? 'bg-chaos-amber' : '';
@@ -166,7 +185,12 @@ export default function Navbar() {
       >
         <div className="w-full max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2" onMouseEnter={handleLogoHover}>
+          <Link
+            to="/"
+            className="flex items-center gap-2"
+            onMouseEnter={() => setIsHoveringLogo(true)}
+            onMouseLeave={() => setIsHoveringLogo(false)}
+          >
             <span
               className={`font-jetbrains text-xl font-bold text-white tracking-wide transition-all ${
                 mode === 'chaos' ? 'font-satoshi tracking-tight' : ''

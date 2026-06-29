@@ -263,8 +263,8 @@ function MetricsSection() {
   const metrics = [
     { value: 5, suffix: '+', label: 'Years in infrastructure' },
     { value: 3, suffix: '', label: 'Banks secured' },
-    { value: 99.9, suffix: '%', label: 'Uptime delivered', decimal: true },
-    { value: 0, suffix: '', label: 'Downtimes I caused', isZero: true },
+    { value: 99.0, suffix: '%', label: 'Uptime delivered', decimal: true },
+    { value: "0", suffix: '', label: 'Downtimes I caused', isZero: true },
   ];
 
   useEffect(() => {
