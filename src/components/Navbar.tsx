@@ -116,7 +116,7 @@ export default function Navbar() {
         },
       ],
     },
-    { label: 'Open Source', href: '/open-source' },
+    { label: 'Open Source', href: '/chaos' },
     {
       label: 'Resources',
       dropdown: true,
@@ -325,7 +325,7 @@ export default function Navbar() {
             {[
               { label: 'Services', href: '/services' },
               { label: 'Chaos', href: '/chaos' },
-              { label: 'Open Source', href: '/open-source' },
+              { label: 'Open Source', href: '/chaos' },
               { label: 'Resources', href: '/resources' },
               { label: 'About', href: '/about' },
               { label: 'Contact', href: '/contact' },

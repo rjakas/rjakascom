@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 
 const projects = [
@@ -289,7 +290,7 @@ export default function Chaos() {
           <p className="text-lg text-white/60 max-w-md" data-scramble>
             {getScrambleText(
               1,
-              "I have ADHD and a keyboard. This is what happens."
+              "Everything here is free to use, fork, and improve. If it helped you, star it. If it broke, open an issue."
             )}
           </p>
         </div>
@@ -360,6 +361,41 @@ export default function Chaos() {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Contribution CTA */}
+      <section className="bg-terminal-black py-20 lg:py-24 border-t border-white/10">
+        <div className="max-w-xl mx-auto px-6 text-center">
+          <ScrollReveal>
+            <h2 className="font-satoshi font-bold text-4xl text-white mb-4">
+              Found a bug? Have an idea?
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={100}>
+            <p className="text-white/60 leading-relaxed mb-8">
+              I review every issue and PR. No bots, no auto-closers. If you took
+              the time to write it, I&rsquo;ll take the time to read it.
+            </p>
+          </ScrollReveal>
+          <ScrollReveal delay={200}>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="https://github.com/rjakas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-6 py-3 bg-chaos-amber text-terminal-black font-medium rounded-lg hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,158,11,0.25)] active:scale-95 transition-all"
+              >
+                Open an Issue on GitHub
+              </a>
+              <Link
+                to="/resources"
+                className="text-sky-blue hover:underline font-medium"
+              >
+                Say hi in Slack
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
