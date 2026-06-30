@@ -9,6 +9,10 @@
     "allowJs": true,
     "types": ["bun"],
 
+    // misc
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+
     // bunder mode
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,

@@ -2,13 +2,13 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Github, Menu, X, ChevronDown } from 'lucide-react';
 
-type NavItem = {
+interface NavItem {
   label: string;
   desc?: string;
   href?: string;
   color?: string;
   children?: NavItem[];
-};
+}
 
 type NavLink =
   | {
@@ -60,15 +60,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [opensourceOpen, setOpensourceOpen] = useState(false);
   const [logoText, setLogoText] = useState('rjakas');
   const [isHoveringLogo, setIsHoveringLogo] = useState(false);
   const location = useLocation();
   const mode = getPageMode(location.pathname);
   const servicesRef = useRef<HTMLDivElement>(null);
-  const resourcesRef = useRef<HTMLDivElement>(null);
-  const opensourceRef = useRef<HTMLDivElement>(null);
 
   const navLinks: NavLink[] = [
     {
@@ -131,20 +127,12 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
-    setResourcesOpen(false);
-    setOpensourceOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
       if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
         setServicesOpen(false);
-      }
-      if (resourcesRef.current && !resourcesRef.current.contains(e.target as Node)) {
-        setResourcesOpen(false);
-      }
-      if (opensourceRef.current && !opensourceRef.current.contains(e.target as Node)) {
-        setOpensourceOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClick);

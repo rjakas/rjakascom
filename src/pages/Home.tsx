@@ -121,7 +121,7 @@ function HeroSection() {
             </h1>
             <p className="text-lg text-white/75 max-w-[520px] mb-8 leading-relaxed">
               I build and harden AWS and Kubernetes platforms. Security-first.
-              Structure always. For teams that can't afford surprises.
+              Structure always. For teams that can&apos;t afford surprises.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
@@ -255,17 +255,17 @@ function ServicesOverviewSection() {
 }
 
 /* ─────────── Metrics Section ─────────── */
+const metrics = [
+  { value: 5, suffix: '+', label: 'Years in infrastructure' },
+  { value: 3, suffix: '', label: 'Companies Accelerated' },
+  { value: 99.0, suffix: '%', label: 'Uptime delivered', decimal: true },
+  { value: "0", suffix: '', label: 'Downtimes I caused', isZero: true },
+];
+
 function MetricsSection() {
   const [counts, setCounts] = useState([0, 0, 0, 0]);
   const [revealed, setRevealed] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-
-  const metrics = [
-    { value: 5, suffix: '+', label: 'Years in infrastructure' },
-    { value: 3, suffix: '', label: 'Companies Accelerated' },
-    { value: 99.0, suffix: '%', label: 'Uptime delivered', decimal: true },
-    { value: "0", suffix: '', label: 'Downtimes I caused', isZero: true },
-  ];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -378,7 +378,7 @@ function CTASection() {
             className="font-satoshi font-extrabold text-white mb-6"
             style={{ fontSize: 'clamp(36px, 5vw, 56px)' }}
           >
-            Let's make your infrastructure boring.
+            Let&apos;s make your infrastructure boring.
           </h2>
         </ScrollReveal>
         <ScrollReveal delay={150}>
