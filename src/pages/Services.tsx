@@ -1,46 +1,55 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 import ProcessTimeline from '../components/ProcessTimeline';
+import ServiceCard from '../components/ServiceCard';
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
 
 const services = [
   {
     num: '01',
-    title: 'Cloud Foundation',
-    tagline: 'Build it right from day one',
+    title: 'Cloud & Infrastructure',
+    tagline: 'Boring and stable',
     items: [
-      'Multi-account AWS architecture',
-      'VPC design and networking',
-      'IAM strategy (least-privilege)',
-      'Cost optimization and tagging',
-      'Compliance alignment (SOC 2, Cyber Essentials)',
+      'Cloud Migration & Setup (AWS, Azure, Google Cloud)',
+      'Cloud Cost Optimization',
+      'Infrastructure as Code (Terraform, CloudFormation)',
+      'Server & Network Management',
     ],
   },
   {
     num: '02',
-    title: 'Kubernetes Operations',
-    tagline: 'Containers that stay running',
+    title: 'DevOps & Automation',
+    tagline: 'Ship with confidence',
     items: [
-      'EKS cluster design and hardening',
-      'Helm chart management',
-      'Autoscaling (HPA, Cluster Autoscaler)',
-      'Pod security policies',
-      'GitOps with ArgoCD/Flux',
+      'CI/CD Pipeline Setup (GitHub Actions, GitLab, Jenkins)',
+      'Containerization & Kubernetes Deployment',
+      'Infrastructure Automation & Scripting',
+      'Monitoring & Alerting Setup',
     ],
   },
   {
     num: '03',
-    title: 'CI/CD Architecture',
-    tagline: 'Ship with confidence',
+    title: 'FinOps & Cloud Cost Optimization',
+    tagline: 'Spend wisely',
     items: [
-      'GitHub Actions / GitLab CI pipeline design',
-      'Automated testing gates',
-      'Blue-green deployments',
-      'Rollback strategies',
-      'Secret management in pipelines',
+      'Cloud billing analysis and budget alerts',
+      'Reserved instance and savings plan strategy',
+      'Cost allocation and chargeback models',
+      'Waste cleanup and right-sizing recommendations',
     ],
   },
   {
     num: '04',
-    title: 'Security & Compliance',
+    title: 'Cybersecurity',
     tagline: 'Sleep through audits',
     items: [
       'IAM audit and remediation',
@@ -48,6 +57,28 @@ const services = [
       'Compliance mapping (SOC 2, Cyber Essentials)',
       'Vulnerability management',
       'Security monitoring setup',
+    ],
+  },
+  {
+    num: '05',
+    title: 'IT Support & Strategy',
+    tagline: 'Keep the lights on and the roadmap clear',
+    items: [
+      'Fractional CTO and infrastructure advisory',
+      'Incident response and on-call process design',
+      'Vendor evaluation and tooling decisions',
+      'Technical documentation and runbooks',
+    ],
+  },
+  {
+    num: '06',
+    title: 'AI incorporation & Improvement',
+    tagline: 'Use AI without the chaos',
+    items: [
+      'AI-assisted workflow audits',
+      'LLM integration strategy and guardrails',
+      'Automation of repetitive engineering tasks',
+      'Team training and responsible AI policies',
     ],
   },
 ];
@@ -80,6 +111,18 @@ const processSteps = [
 ];
 
 export default function Services() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace('#', '');
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navbarOffset = 77; // 72px navbar + 5px spacing
+    const top = el.getBoundingClientRect().top + window.scrollY - navbarOffset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }, [hash]);
+
   return (
     <>
       {/* Hero */}
@@ -109,35 +152,21 @@ export default function Services() {
               What I Do
             </span>
             <p className="text-lg text-text-secondary max-w-xl">
-              Four disciplines. One outcome: infrastructure you never think about.
+              Cloud, DevOps, FinOps, security, support, and AI. One outcome:
+              infrastructure you never think about.
             </p>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="flex flex-col items-center gap-6 w-full md:w-[70%] mx-auto">
             {services.map((s, i) => (
-              <ScrollReveal key={s.num} delay={i * 100}>
-                <div className="group bg-white border border-[rgba(10,36,99,0.06)] rounded-xl p-8 lg:p-10 hover:-translate-y-1 hover:border-bright-blue hover:shadow-[0_12px_32px_rgba(10,36,99,0.08)] transition-all duration-250 relative">
-                  <span className="absolute top-4 right-4 font-jetbrains text-xs font-medium text-text-muted bg-[rgba(10,36,99,0.06)] px-2 py-1 rounded">
-                    {s.num}
-                  </span>
-                  <h3 className="font-inter font-bold text-xl text-text-primary mb-2">
-                    {s.title}
-                  </h3>
-                  <p className="text-text-secondary italic text-base mb-5">
-                    &ldquo;{s.tagline}&rdquo;
-                  </p>
-                  <ul className="space-y-2">
-                    {s.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-text-secondary text-[15px] leading-relaxed"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-bright-blue mt-2 shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <ScrollReveal key={s.num} delay={i * 100} className="w-full">
+                <ServiceCard
+                  id={slugify(s.title)}
+                  num={s.num}
+                  title={s.title}
+                  tagline={s.tagline}
+                  items={s.items}
+                />
               </ScrollReveal>
             ))}
           </div>
