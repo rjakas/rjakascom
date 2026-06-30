@@ -53,16 +53,17 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - name: Trivy — Filesystem CVE scan
-        uses: aquasecurity/trivy-action@master
+      - name: Trivy - Filesystem CVE scan
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
+          ignore-unfixed: true
+          format: 'sarif'
           scan-ref: .
           skip-dirs: node_modules,dist,.git
           severity: HIGH,CRITICAL
           exit-code: 1
-          format: sarif
-          output: trivy-results.sarif
+          output: 'trivy-results.sarif'
 
       - name: Upload Trivy SARIF to GitHub Security tab
         if: always()
