@@ -119,7 +119,9 @@ export default function Terminal({
         <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
         <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-        <span className="ml-3 font-jetbrains text-xs text-white/30">{title}</span>
+        <span className="ml-3 font-jetbrains text-xs text-white/30">
+          {title}
+        </span>
       </div>
 
       {/* Terminal content */}
@@ -128,7 +130,11 @@ export default function Terminal({
         className="p-4 font-jetbrains text-[13px] leading-relaxed h-64 overflow-y-auto terminal-scroll"
         style={{ color: 'rgba(255,255,255,0.8)' }}
       >
-        <div className={isClearing ? 'opacity-0 transition-opacity duration-200' : ''}>
+        <div
+          className={
+            isClearing ? 'opacity-0 transition-opacity duration-200' : ''
+          }
+        >
           {/* Prompt line */}
           <div className="flex items-center gap-1">
             <span className="terminal-prompt">{promptStr}</span>
@@ -150,7 +156,8 @@ export default function Terminal({
                 key={i}
                 className="mt-1 transition-opacity duration-200"
                 style={{
-                  color: currentCommand.outputColors?.[i] ?? 'rgba(255,255,255,0.8)',
+                  color:
+                    currentCommand.outputColors?.[i] ?? 'rgba(255,255,255,0.8)',
                 }}
               >
                 {line}

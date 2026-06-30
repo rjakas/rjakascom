@@ -106,7 +106,7 @@ const processSteps = [
     num: '04',
     title: 'Handover',
     duration: '2-4 weeks',
-    desc: 'Knowledge transfer. Runbooks. Training. You own it when I leave \u2014 but I\'m available.',
+    desc: "Knowledge transfer. Runbooks. Training. You own it when I leave \u2014 but I'm available.",
   },
 ];
 

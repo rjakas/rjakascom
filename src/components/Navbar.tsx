@@ -42,7 +42,9 @@ function scrambleText(text: string): string {
   return text
     .split('')
     .map((c) =>
-      c === ' ' ? ' ' : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]
+      c === ' '
+        ? ' '
+        : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]
     )
     .join('');
 }
@@ -131,7 +133,10 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
+      if (
+        servicesRef.current &&
+        !servicesRef.current.contains(e.target as Node)
+      ) {
         setServicesOpen(false);
       }
     };
@@ -154,7 +159,11 @@ export default function Navbar() {
   }, [isHoveringLogo]);
 
   const dotColor =
-    mode === 'order' ? 'bg-bright-blue' : mode === 'chaos' ? 'bg-chaos-amber' : '';
+    mode === 'order'
+      ? 'bg-bright-blue'
+      : mode === 'chaos'
+        ? 'bg-chaos-amber'
+        : '';
 
   return (
     <>
@@ -194,11 +203,7 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) =>
               link.dropdown ? (
-                <div
-                  key={link.label}
-                  ref={link.ref}
-                  className="relative"
-                >
+                <div key={link.label} ref={link.ref} className="relative">
                   <button
                     onClick={() => link.setOpen(!link.open)}
                     className="flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white transition-colors uppercase tracking-wider"
@@ -209,7 +214,9 @@ export default function Navbar() {
                     />
                   </button>
                   {link.open && (
-                    <div className={`absolute top-full mt-2 bg-deep-blue border border-white/10 rounded-lg shadow-xl py-2 ${link.label === 'Services' ? 'min-w-[420px]' : 'min-w-[280px]'}`}>
+                    <div
+                      className={`absolute top-full mt-2 bg-deep-blue border border-white/10 rounded-lg shadow-xl py-2 ${link.label === 'Services' ? 'min-w-[420px]' : 'min-w-[280px]'}`}
+                    >
                       {link.items?.map((item) => (
                         <div key={item.label}>
                           <Link
@@ -218,12 +225,18 @@ export default function Navbar() {
                             onClick={() => link.setOpen(false)}
                           >
                             {item.color ? (
-                              <span className={`w-2 h-2 rounded-full bg-${item.color}`} />
+                              <span
+                                className={`w-2 h-2 rounded-full bg-${item.color}`}
+                              />
                             ) : null}
                             <div>
-                              <div className="text-sm text-white">{item.label}</div>
+                              <div className="text-sm text-white">
+                                {item.label}
+                              </div>
                               {item.desc ? (
-                                <div className="text-xs text-white/40">{item.desc}</div>
+                                <div className="text-xs text-white/40">
+                                  {item.desc}
+                                </div>
                               ) : null}
                             </div>
                           </Link>
@@ -294,8 +307,13 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="fixed inset-0 z-[100] bg-deep-blue flex flex-col">
           <div className="flex items-center justify-between px-6 h-[72px]">
-            <span className="font-jetbrains text-xl font-bold text-white">rjakas</span>
-            <button onClick={() => setMobileOpen(false)} className="text-white p-2">
+            <span className="font-jetbrains text-xl font-bold text-white">
+              rjakas
+            </span>
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="text-white p-2"
+            >
               <X className="w-6 h-6" />
             </button>
           </div>

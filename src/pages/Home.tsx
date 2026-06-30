@@ -21,7 +21,7 @@ function HeroSection() {
       output: [
         '\u2615 Brewing coffee...',
         '\ud83d\udd0d Checking uptime...',
-        '\u2705 Everything\'s fine. Probably.',
+        "\u2705 Everything's fine. Probably.",
       ],
       outputColors: ['#F59E0B', '#60A5FA', '#22C55E'],
     },
@@ -39,9 +39,7 @@ function HeroSection() {
     {
       prompt: 'rj@chaos:~$',
       command: 'terraform plan',
-      output: [
-        'No changes. Your infrastructure matches the configuration.',
-      ],
+      output: ['No changes. Your infrastructure matches the configuration.'],
       outputColors: ['#22C55E'],
     },
   ];
@@ -76,7 +74,11 @@ function HeroSection() {
         {/* Diagonal line glow */}
         <div
           className="absolute top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-chaos-amber/30 to-transparent"
-          style={{ left: '60%', transform: 'rotate(15deg)', transformOrigin: 'top center' }}
+          style={{
+            left: '60%',
+            transform: 'rotate(15deg)',
+            transformOrigin: 'top center',
+          }}
         />
       </div>
 
@@ -196,7 +198,10 @@ function ServicesOverviewSection() {
                   'CI/CD Pipeline Design',
                   'Security & Compliance',
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-text-secondary text-sm">
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 text-text-secondary text-sm"
+                  >
                     <span className="w-1.5 h-1.5 rounded-full bg-bright-blue" />
                     {item}
                   </li>
@@ -206,7 +211,7 @@ function ServicesOverviewSection() {
                 to="/services"
                 className="inline-flex items-center text-deep-blue font-medium hover:underline"
               >
-                Explore Services 
+                Explore Services
               </Link>
             </div>
           </ScrollReveal>
@@ -234,7 +239,10 @@ function ServicesOverviewSection() {
                   'Documentation & guides',
                   'Community & Slack',
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-white/70 text-sm">
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 text-white/70 text-sm"
+                  >
                     <span className="w-1.5 h-1.5 rounded-full bg-chaos-amber" />
                     {item}
                   </li>
@@ -244,7 +252,7 @@ function ServicesOverviewSection() {
                 to="/chaos"
                 className="inline-flex items-center text-chaos-amber font-medium hover:underline"
               >
-                Explore Open Source 
+                Explore Open Source
               </Link>
             </div>
           </ScrollReveal>
@@ -259,7 +267,7 @@ const metrics = [
   { value: 5, suffix: '+', label: 'Years in infrastructure' },
   { value: 3, suffix: '', label: 'Companies Accelerated' },
   { value: 99.0, suffix: '%', label: 'Uptime delivered', decimal: true },
-  { value: "0", suffix: '', label: 'Downtimes I caused', isZero: true },
+  { value: '0', suffix: '', label: 'Downtimes I caused', isZero: true },
 ];
 
 function MetricsSection() {
@@ -355,7 +363,12 @@ function CTASection() {
         preserveAspectRatio="none"
       >
         <defs>
-          <pattern id="convergence" patternUnits="userSpaceOnUse" width="100" height="100">
+          <pattern
+            id="convergence"
+            patternUnits="userSpaceOnUse"
+            width="100"
+            height="100"
+          >
             {Array.from({ length: 12 }).map((_, i) => (
               <line
                 key={i}
@@ -397,13 +410,20 @@ function CTASection() {
         </ScrollReveal>
         <ScrollReveal delay={450}>
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-sky-blue">
-            <a href="mailto:renaldasjakas@gmail.com" className="hover:text-white transition-colors">
+            <a
+              href="mailto:renaldasjakas@gmail.com"
+              className="hover:text-white transition-colors"
+            >
               renaldasjakas@gmail.com
             </a>
             <span className="text-white/20">&middot;</span>
-            <span className="hover:text-white transition-colors cursor-pointer">LinkedIn</span>
+            <span className="hover:text-white transition-colors cursor-pointer">
+              LinkedIn
+            </span>
             <span className="text-white/20">&middot;</span>
-            <span className="hover:text-white transition-colors cursor-pointer">GitHub</span>
+            <span className="hover:text-white transition-colors cursor-pointer">
+              GitHub
+            </span>
           </div>
         </ScrollReveal>
       </div>
@@ -434,7 +454,7 @@ const processSteps = [
     num: '04',
     title: 'Handover',
     duration: '2-4 weeks',
-    desc: 'Knowledge transfer. Runbooks. Training. You own it when I leave - but I\'m available.',
+    desc: "Knowledge transfer. Runbooks. Training. You own it when I leave - but I'm available.",
   },
 ];
 

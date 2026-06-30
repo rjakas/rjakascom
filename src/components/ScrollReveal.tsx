@@ -37,5 +37,9 @@ export default function ScrollReveal({
     return () => observer.disconnect();
   }, [delay, threshold]);
 
-  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
+  return (
+    <div ref={ref} className={`reveal ${className}`}>
+      {children}
+    </div>
+  );
 }

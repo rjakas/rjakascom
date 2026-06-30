@@ -28,10 +28,10 @@ export default {
       animation: {
         'fade-up': 'fadeUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
         'fade-in': 'fadeIn 0.5s ease forwards',
-        'blink': 'blink 1s step-end infinite',
+        blink: 'blink 1s step-end infinite',
         'rhythm-wave': 'rhythmWave 2s ease-in-out infinite',
-        'float': 'float 8s ease-in-out infinite',
-        'particle': 'particle 8s linear infinite',
+        float: 'float 8s ease-in-out infinite',
+        particle: 'particle 8s linear infinite',
       },
       keyframes: {
         fadeUp: {
@@ -58,4 +58,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

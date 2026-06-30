@@ -10,7 +10,9 @@ const links = [
 ];
 
 export default function NotFound() {
-  const [typedLines, setTypedLines] = useState<{ text: string; color?: string; href?: string }[]>([]);
+  const [typedLines, setTypedLines] = useState<
+    { text: string; color?: string; href?: string }[]
+  >([]);
   const [cursorVisible, setCursorVisible] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [chaosMode, setChaosMode] = useState(false);
@@ -25,10 +27,26 @@ export default function NotFound() {
   useEffect(() => {
     const sequence = [
       { delay: 600, text: 'rj@rjakas:~$ find / -name "that-page"' },
-      { delay: 1500, text: "find: 'that-page': No such file or directory", color: '#F59E0B' },
-      { delay: 2000, text: 'rj@rjakas:~$ # Hmm. Let me check if you typed it wrong...', color: 'rgba(255,255,255,0.35)' },
-      { delay: 3000, text: "rj@rjakas:~$ # Nope. It's definitely not here.", color: 'rgba(255,255,255,0.35)' },
-      { delay: 4000, text: "rj@rjakas:~$ # But hey, these pages DO exist:", color: 'rgba(255,255,255,0.35)' },
+      {
+        delay: 1500,
+        text: "find: 'that-page': No such file or directory",
+        color: '#F59E0B',
+      },
+      {
+        delay: 2000,
+        text: 'rj@rjakas:~$ # Hmm. Let me check if you typed it wrong...',
+        color: 'rgba(255,255,255,0.35)',
+      },
+      {
+        delay: 3000,
+        text: "rj@rjakas:~$ # Nope. It's definitely not here.",
+        color: 'rgba(255,255,255,0.35)',
+      },
+      {
+        delay: 4000,
+        text: 'rj@rjakas:~$ # But hey, these pages DO exist:',
+        color: 'rgba(255,255,255,0.35)',
+      },
       { delay: 5000, text: '' },
       { delay: 5200, text: '/home', color: '#22C55E', href: '/' },
       { delay: 5400, text: '/services', color: '#22C55E', href: '/services' },
@@ -85,14 +103,14 @@ export default function NotFound() {
   const bgClass = chaosMode
     ? 'bg-chaos-coral'
     : orderMode
-    ? 'bg-deep-blue'
-    : 'bg-terminal-black';
+      ? 'bg-deep-blue'
+      : 'bg-terminal-black';
 
   const text404Color = chaosMode
     ? 'text-chaos-pink'
     : orderMode
-    ? 'text-bright-blue'
-    : 'text-chaos-amber';
+      ? 'text-bright-blue'
+      : 'text-chaos-amber';
 
   return (
     <div
@@ -122,9 +140,7 @@ export default function NotFound() {
           className={`font-satoshi font-black ${text404Color} text-center leading-none select-none transition-colors duration-300`}
           style={{
             fontSize: 'clamp(120px, 20vw, 200px)',
-            transform: chaosMode
-              ? 'rotate(2deg) scale(1.1)'
-              : 'rotate(-2deg)',
+            transform: chaosMode ? 'rotate(2deg) scale(1.1)' : 'rotate(-2deg)',
             transition: 'transform 300ms, color 300ms',
           }}
         >
@@ -170,10 +186,7 @@ export default function NotFound() {
                 const label = links.find((l) => l.path === path)?.label ?? '';
                 return (
                   <div key={i} className="transition-opacity duration-200">
-                    <Link
-                      to={line.href}
-                      className="hover:underline"
-                    >
+                    <Link to={line.href} className="hover:underline">
                       <span style={{ color: '#22C55E' }}>{path}</span>
                       <span className="text-white/50 mx-2">&rarr;</span>
                       <span className="text-sky-blue">{label}</span>

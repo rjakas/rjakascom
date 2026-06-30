@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, MessageSquare, Link as LinkIcon, PenTool } from 'lucide-react';
+import {
+  BookOpen,
+  MessageSquare,
+  Link as LinkIcon,
+  PenTool,
+} from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import UnderConstruction from '../components/UnderConstruction';
 
@@ -109,7 +114,9 @@ export default function Resources() {
                     ) : null}
 
                     {'note' in card && card.note && (
-                      <p className="text-xs text-text-muted mt-3">{card.note}</p>
+                      <p className="text-xs text-text-muted mt-3">
+                        {card.note}
+                      </p>
                     )}
 
                     {'state' in card && card.state && (

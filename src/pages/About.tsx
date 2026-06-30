@@ -147,8 +147,8 @@ export default function About() {
                 <p className="text-text-primary leading-relaxed text-[17px] relative">
                   Outside of work I play guitar, draw, and stay active. The
                   discipline of practice - whether it&rsquo;s a chord
-                  progression or a Kubernetes manifest - is the same. Show
-                  up. Pay attention. Make it better than you found it. I&rsquo;m
+                  progression or a Kubernetes manifest - is the same. Show up.
+                  Pay attention. Make it better than you found it. I&rsquo;m
                   also{' '}
                   <span
                     className="relative inline cursor-pointer text-bright-blue"
@@ -162,8 +162,8 @@ export default function About() {
                       </span>
                     )}
                   </span>{' '}
-                  for improvement in my team. I believe people rise to the standard
-                  you set.
+                  for improvement in my team. I believe people rise to the
+                  standard you set.
                 </p>
               </ScrollReveal>
 

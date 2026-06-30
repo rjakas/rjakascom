@@ -4,7 +4,7 @@ import ScrollReveal from '../components/ScrollReveal';
 import UnderConstruction from '../components/UnderConstruction';
 
 const tips = [
-  'Always test your backups. A backup you haven\'t tested is a prayer.',
+  "Always test your backups. A backup you haven't tested is a prayer.",
   'Terraform plan is free. Terraform apply is where the bill comes.',
   'If you have to SSH into production, your automation has failed.',
   'The best on-call rotation is the one that never gets paged.',
@@ -29,7 +29,9 @@ export default function Chaos() {
   const [particles, setParticles] = useState<Particle[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [scrambleMode, setScrambleMode] = useState(false);
-  const [scrambleTexts, setScrambleTexts] = useState<Record<string, string>>({});
+  const [scrambleTexts, setScrambleTexts] = useState<Record<string, string>>(
+    {}
+  );
   const scrambleInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const chaosRef = useRef<HTMLDivElement>(null);
 
@@ -58,13 +60,17 @@ export default function Chaos() {
       elements.forEach((el, idx) => {
         const key = `el-${idx}`;
         const original = originalTexts[key];
-        const revealed = Math.floor((iteration / maxIterations) * original.length);
+        const revealed = Math.floor(
+          (iteration / maxIterations) * original.length
+        );
         const scrambled = original
           .split('')
           .map((char, ci) => {
             if (ci < revealed) return char;
             if (char === ' ') return ' ';
-            return scrambleCharset[Math.floor(Math.random() * scrambleCharset.length)];
+            return scrambleCharset[
+              Math.floor(Math.random() * scrambleCharset.length)
+            ];
           })
           .join('');
         newTexts[key] = scrambled;
@@ -80,31 +86,28 @@ export default function Chaos() {
   }, []);
 
   // Particle burst
-  const triggerParticles = useCallback(
-    (e: React.MouseEvent) => {
-      const rect = (e.target as HTMLElement).getBoundingClientRect();
-      const originX = rect.left + rect.width / 2;
-      const originY = rect.top + rect.height / 2;
-      const colors = ['#2563EB', '#F59E0B', '#EC4899'];
-      const newParticles: Particle[] = Array.from({ length: 50 }, (_, i) => {
-        const angle = (Math.PI * 2 * i) / 50;
-        const speed = 100 + Math.random() * 200;
-        return {
-          id: Date.now() + i,
-          x: originX,
-          y: originY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          size: 4 + Math.random() * 4,
-          life: 1,
-        };
-      });
-      setParticles(newParticles);
-      setTimeout(() => setParticles([]), 1200);
-    },
-    []
-  );
+  const triggerParticles = useCallback((e: React.MouseEvent) => {
+    const rect = (e.target as HTMLElement).getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+    const colors = ['#2563EB', '#F59E0B', '#EC4899'];
+    const newParticles: Particle[] = Array.from({ length: 50 }, (_, i) => {
+      const angle = (Math.PI * 2 * i) / 50;
+      const speed = 100 + Math.random() * 200;
+      return {
+        id: Date.now() + i,
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 4 + Math.random() * 4,
+        life: 1,
+      };
+    });
+    setParticles(newParticles);
+    setTimeout(() => setParticles([]), 1200);
+  }, []);
 
   // Toast micro-experience
   const triggerToast = useCallback(() => {
@@ -143,7 +146,13 @@ export default function Chaos() {
           break;
       }
     },
-    [chaosCooldown, triggerScramble, triggerParticles, triggerGridDance, triggerToast]
+    [
+      chaosCooldown,
+      triggerScramble,
+      triggerParticles,
+      triggerGridDance,
+      triggerToast,
+    ]
   );
 
   // Animate particles
@@ -247,12 +256,14 @@ export default function Chaos() {
             className="font-satoshi font-black text-white leading-none mb-6"
             style={{ fontSize: 'clamp(40px, 6vw, 64px)' }}
           >
-            <span data-scramble>{getScrambleText(0, 'Chaos. Play. Build.')}</span>
+            <span data-scramble>
+              {getScrambleText(0, 'Chaos. Play. Build.')}
+            </span>
           </h1>
           <p className="text-lg text-white/60 max-w-md" data-scramble>
             {getScrambleText(
               1,
-              "Everything here is free to use, fork, and improve. If it helped you, star it. If it broke, open an issue."
+              'Everything here is free to use, fork, and improve. If it helped you, star it. If it broke, open an issue.'
             )}
           </p>
         </div>

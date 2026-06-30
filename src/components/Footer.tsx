@@ -4,7 +4,9 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Left: Wordmark */}
-          <div className="font-jetbrains text-lg font-bold text-white">rjakas</div>
+          <div className="font-jetbrains text-lg font-bold text-white">
+            rjakas
+          </div>
 
           {/* Center: Tagline */}
           <p className="text-sm text-white/50 text-center max-w-md">
