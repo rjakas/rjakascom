@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import ScrollReveal from '../components/ScrollReveal';
+import UnderConstruction from '../components/UnderConstruction';
 
 const steps = [
   'Tell me about your infrastructure.',
@@ -151,7 +152,10 @@ export default function Contact() {
 
           {/* Right Column — Form */}
           <ScrollReveal delay={300}>
-            <div className="bg-white/5 border border-white/[0.08] rounded-xl p-8 lg:p-12">
+            <div className="relative bg-white/5 border border-white/[0.08] rounded-xl p-8 lg:p-12">
+              <div className="absolute inset-0 z-10 flex items-center justify-center bg-deep-blue/70 backdrop-blur-sm rounded-xl p-6">
+                <UnderConstruction />
+              </div>
               {!submitted ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>

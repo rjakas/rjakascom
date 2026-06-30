@@ -23,7 +23,7 @@ export default {
       fontFamily: {
         satoshi: ['Satoshi', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],
-        jetbrains: ['JetBrains Mono', 'monospace'],
+        jetbrains: ['Cascadia Code', 'monospace'],
       },
       animation: {
         'fade-up': 'fadeUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',

@@ -22,7 +22,7 @@ export default function Footer() {
               <div className="rhythm-bar" />
             </div>
             <span className="text-sm text-white/50">
-              &copy; 2025 Renaldas Jakas
+              &copy; 2026 Renaldas Jakas
             </span>
           </div>
         </div>

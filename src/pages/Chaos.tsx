@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
+import UnderConstruction from '../components/UnderConstruction';
 
 const projects = [
   {
@@ -308,59 +309,63 @@ export default function Chaos() {
             </p>
           </ScrollReveal>
 
-          <div>
-            {projects.map((p, i) => (
-              <ScrollReveal key={p.name} delay={i * 100}>
-                <div
-                  className="border-b border-chaos-amber/15 py-6 px-4 hover:bg-chaos-amber/5 hover:pl-6 transition-all duration-150 cursor-pointer"
-                  onClick={() =>
-                    setExpandedProject(expandedProject === p.name ? null : p.name)
-                  }
-                >
-                  <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
-                    <span className="font-jetbrains text-lg text-chaos-amber w-1/4 min-w-[180px]">
-                      {p.name}
-                    </span>
-                    <span className="flex-1 text-[15px] text-white/70">
-                      {p.desc}
-                    </span>
-                    <div className="flex items-center gap-3 w-auto">
-                      <span className="font-jetbrains text-xs text-white/30 bg-white/5 px-2 py-1 rounded">
-                        {p.lang}
-                      </span>
-                      <span
-                        className={`text-[11px] font-semibold uppercase ${
-                          p.status === 'Active'
-                            ? 'text-terminal-green'
-                            : 'text-chaos-amber'
-                        }`}
-                      >
-                        {p.status}
-                      </span>
-                    </div>
-                  </div>
+          <UnderConstruction />
 
-                  {/* Expanded detail */}
-                  {expandedProject === p.name && (
-                    <div className="mt-4 pt-4 border-t border-white/5 transition-all duration-300">
-                      <p className="text-sm text-white/40 mb-3">
-                        {p.desc} README preview and documentation links coming
-                        soon.
-                      </p>
-                      <div className="flex gap-4">
-                        <span className="text-sm text-sky-blue hover:underline cursor-pointer">
-                          View on GitHub &rarr;
+          {false && (
+            <div>
+              {projects.map((p, i) => (
+                <ScrollReveal key={p.name} delay={i * 100}>
+                  <div
+                    className="border-b border-chaos-amber/15 py-6 px-4 hover:bg-chaos-amber/5 hover:pl-6 transition-all duration-150 cursor-pointer"
+                    onClick={() =>
+                      setExpandedProject(expandedProject === p.name ? null : p.name)
+                    }
+                  >
+                    <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
+                      <span className="font-jetbrains text-lg text-chaos-amber w-1/4 min-w-[180px]">
+                        {p.name}
+                      </span>
+                      <span className="flex-1 text-[15px] text-white/70">
+                        {p.desc}
+                      </span>
+                      <div className="flex items-center gap-3 w-auto">
+                        <span className="font-jetbrains text-xs text-white/30 bg-white/5 px-2 py-1 rounded">
+                          {p.lang}
                         </span>
-                        <span className="text-sm text-sky-blue hover:underline cursor-pointer">
-                          Read Docs &rarr;
+                        <span
+                          className={`text-[11px] font-semibold uppercase ${
+                            p.status === 'Active'
+                              ? 'text-terminal-green'
+                              : 'text-chaos-amber'
+                          }`}
+                        >
+                          {p.status}
                         </span>
                       </div>
                     </div>
-                  )}
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+
+                    {/* Expanded detail */}
+                    {expandedProject === p.name && (
+                      <div className="mt-4 pt-4 border-t border-white/5 transition-all duration-300">
+                        <p className="text-sm text-white/40 mb-3">
+                          {p.desc} README preview and documentation links coming
+                          soon.
+                        </p>
+                        <div className="flex gap-4">
+                          <span className="text-sm text-sky-blue hover:underline cursor-pointer">
+                            View on GitHub &rarr;
+                          </span>
+                          <span className="text-sm text-sky-blue hover:underline cursor-pointer">
+                            Read Docs &rarr;
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -400,25 +405,16 @@ export default function Chaos() {
       </section>
 
       {/* The Playground */}
-      <section className="bg-terminal-black py-20 lg:py-24">
-        <div className="max-w-xl mx-auto px-6 text-center">
-          <ScrollReveal>
-            <span className="inline-block font-jetbrains text-sm text-white/40 mb-6">
-              Bored? Click this.
-            </span>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <button
-              onClick={handleChaos}
-              disabled={chaosCooldown}
-              className={`inline-flex items-center px-10 py-5 bg-chaos-amber text-terminal-black text-lg font-semibold rounded-lg hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,158,11,0.25)] active:scale-95 transition-all ${
-                chaosCooldown ? 'opacity-50' : ''
-              }`}
-            >
-              Initiate Chaos
-            </button>
-          </ScrollReveal>
-        </div>
+      <section className="hidden md:block fixed right-6 bottom-6 z-50">
+        <button
+          onClick={handleChaos}
+          disabled={chaosCooldown}
+          className={`inline-flex items-center px-4 py-2 bg-chaos-amber text-terminal-black text-sm font-semibold rounded-lg hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,158,11,0.25)] active:scale-95 transition-all ${
+            chaosCooldown ? 'opacity-50' : ''
+          }`}
+        >
+          Initiate Chaos
+        </button>
       </section>
     </div>
   );

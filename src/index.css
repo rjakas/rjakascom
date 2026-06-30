@@ -43,7 +43,7 @@
   /* Font Families */
   --font-satoshi: 'Satoshi', sans-serif;
   --font-inter: 'Inter', sans-serif;
-  --font-jetbrains: 'JetBrains Mono', monospace;
+  --font-mono: 'Cascadia Code', monospace;
 }
 
 /* Font Utility Classes */
@@ -52,11 +52,11 @@
 }
 
 .font-label {
-  font-family: var(--font-jetbrains);
+  font-family: var(--font-mono);
 }
 
 .font-terminal {
-  font-family: var(--font-jetbrains);
+  font-family: var(--font-mono);
 }
 
 /* Scroll Reveal Base */

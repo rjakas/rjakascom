@@ -178,9 +178,9 @@ function ServicesOverviewSection() {
           {/* Order Card */}
           <ScrollReveal delay={100}>
             <div className="group bg-white border-2 border-deep-blue rounded-xl p-10 md:p-12 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(10,36,99,0.08)] transition-all duration-250 h-full">
-              <span className="inline-block font-jetbrains text-sm font-medium bg-deep-blue text-white px-3 py-1 rounded mb-6">
+              {/* <span className="inline-block font-jetbrains text-sm font-medium bg-deep-blue text-white px-3 py-1 rounded mb-6">
                 ORDER
-              </span>
+              </span> */}
               <h3 className="font-inter font-bold text-2xl text-text-primary mb-3">
                 Consultancy Services
               </h3>
@@ -205,7 +205,7 @@ function ServicesOverviewSection() {
                 to="/services"
                 className="inline-flex items-center text-deep-blue font-medium hover:underline"
               >
-                Explore Order &rarr;
+                Explore Services 
               </Link>
             </div>
           </ScrollReveal>
@@ -213,12 +213,12 @@ function ServicesOverviewSection() {
           {/* Chaos Card */}
           <ScrollReveal delay={200}>
             <div className="group bg-terminal-black border-2 border-chaos-amber rounded-xl p-10 md:p-12 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(245,158,11,0.15)] transition-all duration-250 h-full relative">
-              <span
+              {/* <span
                 className="inline-block font-jetbrains text-sm font-medium bg-chaos-amber text-terminal-black px-3 py-1 rounded mb-6"
                 style={{ marginTop: '-4px' }}
               >
                 CHAOS
-              </span>
+              </span> */}
               <h3 className="font-inter font-bold text-2xl text-white mb-3">
                 Open Source & Experiments
               </h3>
@@ -243,7 +243,7 @@ function ServicesOverviewSection() {
                 to="/chaos"
                 className="inline-flex items-center text-chaos-amber font-medium hover:underline"
               >
-                Explore Chaos &rarr;
+                Explore Open Source 
               </Link>
             </div>
           </ScrollReveal>
