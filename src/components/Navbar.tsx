@@ -117,17 +117,7 @@ export default function Navbar() {
       ],
     },
     { label: 'Open Source', href: '/chaos' },
-    {
-      label: 'Resources',
-      dropdown: true,
-      ref: resourcesRef,
-      open: resourcesOpen,
-      setOpen: setResourcesOpen,
-      items: [
-        { label: 'Documentation', href: '/resources' },
-        { label: 'Blog', href: '/resources' },
-      ],
-    },
+    { label: 'Resources', href: '/resources' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ];

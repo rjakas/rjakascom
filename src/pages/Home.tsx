@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Terminal from '../components/Terminal';
 import ScrollReveal from '../components/ScrollReveal';
+import ProcessTimeline from '../components/ProcessTimeline';
 
 /* ─────────── Hero Section ─────────── */
 function HeroSection() {
@@ -257,12 +258,11 @@ function ServicesOverviewSection() {
 function MetricsSection() {
   const [counts, setCounts] = useState([0, 0, 0, 0]);
   const [revealed, setRevealed] = useState(false);
-  const [zeroSpecial, setZeroSpecial] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const metrics = [
     { value: 5, suffix: '+', label: 'Years in infrastructure' },
-    { value: 3, suffix: '', label: 'Banks secured' },
+    { value: 3, suffix: '', label: 'Companies Accelerated' },
     { value: 99.0, suffix: '%', label: 'Uptime delivered', decimal: true },
     { value: "0", suffix: '', label: 'Downtimes I caused', isZero: true },
   ];
@@ -311,13 +311,6 @@ function MetricsSection() {
     };
 
     requestAnimationFrame(animate);
-
-    // Special handling for "0" metric
-    const zeroTimer = setTimeout(() => {
-      setZeroSpecial(true);
-    }, 800);
-
-    return () => clearTimeout(zeroTimer);
   }, [revealed]);
 
   return (
@@ -332,20 +325,7 @@ function MetricsSection() {
                 }`}
               >
                 {m.isZero ? (
-                  <span className="relative inline-block">
-                    0
-                    {zeroSpecial && (
-                      <span
-                        className="absolute -right-4 top-1/2 -translate-y-1/2 text-chaos-amber transition-opacity duration-500"
-                        style={{
-                          opacity: zeroSpecial ? 1 : 0,
-                          textShadow: '0 0 16px rgba(245,158,11,0.6)',
-                        }}
-                      >
-                        —
-                      </span>
-                    )}
-                  </span>
+                  <span>0</span>
                 ) : (
                   <>
                     {m.decimal ? counts[i].toFixed(1) : counts[i]}
@@ -431,6 +411,33 @@ function CTASection() {
   );
 }
 
+const processSteps = [
+  {
+    num: '01',
+    title: 'Discovery',
+    duration: '1-2 weeks',
+    desc: 'Audit current infrastructure. Identify risks, debt, and quick wins. Document everything.',
+  },
+  {
+    num: '02',
+    title: 'Design',
+    duration: '2-3 weeks',
+    desc: 'Architecture diagrams. Security model. Cost projections. The plan you can show your board.',
+  },
+  {
+    num: '03',
+    title: 'Implementation',
+    duration: '8-16 weeks',
+    desc: 'Terraform modules. CI/CD pipelines. Security hardening. Weekly demos, not surprises.',
+  },
+  {
+    num: '04',
+    title: 'Handover',
+    duration: '2-4 weeks',
+    desc: 'Knowledge transfer. Runbooks. Training. You own it when I leave - but I\'m available.',
+  },
+];
+
 /* ─────────── Home Page ─────────── */
 export default function Home() {
   return (
@@ -438,6 +445,11 @@ export default function Home() {
       <HeroSection />
       <ServicesOverviewSection />
       <MetricsSection />
+      <ProcessTimeline
+        subtitle="The Process"
+        title="From chaos to order. Every time."
+        steps={processSteps}
+      />
       <CTASection />
     </>
   );
