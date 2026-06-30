@@ -47,6 +47,15 @@ function scrambleText(text: string): string {
     .join('');
 }
 
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -70,49 +79,44 @@ export default function Navbar() {
       setOpen: setServicesOpen,
       items: [
         {
-          label: 'Order',
-          desc: 'Boring and stable',
-          href: '/services/order',
+          label: 'Cloud & Infrastructure',
+          // desc: 'Boring and stable',
+          href: `/services/consultancy#${slugify('Cloud & Infrastructure')}`,
           color: 'bright-blue',
-          children: [
-            { label: 'foundations & Architecture', href: '/services/order/foundations-and-architecture' },
-            { label: 'Governance & Compliance', href: '/services/order/governance-and-compliance' },
-            { label: 'Delivery & Operations', href: '/services/order/delivery-and-operations' },
-            { label: 'Visibility & Control', href: '/services/order/visibility-and-control' },
-            { label: 'Organizational Design', href: '/services/order/organizational-design' }
-          ],
         },
-        { label: 'Chaos',
-          desc: 'Chaotic, fast but revealing',
-          href: '/services/chaos', 
-          color: 'chaos-amber', 
-          children: [
-            { label: 'Break & Discovery', href: '/services/chaos/break-and-discovery' },
-            { label: 'Shadow & Sprawl Audits', href: '/services/chaos/shadow-and-sprawl-audits' },
-            { label: 'Rapid Experimentation', href: '/services/chaos/rapid-experimentation' }
-          ]
+        {
+          label: 'DevOps & Automation',
+          // desc: 'Boring and stable',
+          href: `/services/consultancy#${slugify('DevOps & Automation')}`,
+          color: 'bright-blue',
+        },
+        {
+          label: 'FinOps & Cloud Cost Optimization',
+          // desc: 'Boring and stable',
+          href: `/services/consultancy#${slugify('FinOps & Cloud Cost Optimization')}`,
+          color: 'bright-blue',
+        },
+        {
+          label: 'Cybersecurity',
+          // desc: 'Boring and stable',
+          href: `/services/consultancy#${slugify('Cybersecurity')}`,
+          color: 'bright-blue',
+        },
+        {
+          label: 'IT Support & Strategy',
+          // desc: 'Boring and stable',
+          href: `/services/consultancy#${slugify('IT Support & Strategy')}`,
+          color: 'bright-blue',
+        },
+        {
+          label: 'AI incorporation & Improvement',
+          // desc: 'Boring and stable',
+          href: `/services/consultancy#${slugify('AI incorporation & Improvement')}`,
+          color: 'bright-blue',
         },
       ],
     },
-    {
-      label: 'Open Source',
-      dropdown: true,
-      ref: opensourceRef,
-      open: opensourceOpen,
-      setOpen: setOpensourceOpen,
-      items: [
-        { label: 'x',
-          href: '/open-source', 
-          desc: 'Code for building and maintaing',
-          color: 'bright-blue',
-        },
-        { label: 'y',
-          href: '/open-source/contributions' ,
-          desc: 'Breaking',
-          color: 'chaos-amber',
-        },
-      ],
-    },
+    { label: 'Open Source', href: '/open-source' },
     {
       label: 'Resources',
       dropdown: true,
@@ -227,7 +231,7 @@ export default function Navbar() {
                     />
                   </button>
                   {link.open && (
-                    <div className="absolute top-full mt-2 bg-deep-blue border border-white/10 rounded-lg shadow-xl py-2 min-w-[280px]">
+                    <div className={`absolute top-full mt-2 bg-deep-blue border border-white/10 rounded-lg shadow-xl py-2 ${link.label === 'Services' ? 'min-w-[420px]' : 'min-w-[280px]'}`}>
                       {link.items?.map((item) => (
                         <div key={item.label}>
                           <Link
@@ -286,10 +290,9 @@ export default function Navbar() {
               href="https://github.com/rjakas"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all hover:scale-[1.02]"
+              className="flex items-center px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all hover:scale-[1.02]"
             >
               <Github className="w-4 h-4" />
-              <span className="text-sm font-medium">127</span>
             </a>
             <Link
               to="/contact"
