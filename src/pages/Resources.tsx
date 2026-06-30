@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, MessageSquare, Link as LinkIcon, PenTool } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
+import UnderConstruction from '../components/UnderConstruction';
 
 const cards = [
   {
@@ -68,56 +69,62 @@ export default function Resources() {
       {/* Resource Cards */}
       <section className="bg-surface-white py-20 lg:py-24">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-6">
-            {cards.map((card, i) => (
-              <ScrollReveal key={card.title} delay={i * 100}>
-                <div
-                  className={`bg-white border border-[rgba(10,36,99,0.08)] rounded-xl p-8 lg:p-10 hover:-translate-y-1 hover:border-bright-blue hover:shadow-[0_12px_32px_rgba(10,36,99,0.08)] transition-all duration-250 h-full ${
-                    card.disabled ? 'opacity-70' : ''
-                  }`}
-                >
-                  <card.icon className={`w-6 h-6 ${card.iconColor} mb-5`} />
-                  <h3 className="font-inter font-bold text-xl text-text-primary mb-3">
-                    {card.title}
-                  </h3>
-                  <p className="text-text-secondary text-[15px] leading-relaxed mb-5">
-                    {card.desc}
-                  </p>
-
-                  {'subItems' in card && card.subItems && (
-                    <ul className="space-y-1 mb-5">
-                      {card.subItems.map((item) => (
-                        <li
-                          key={item}
-                          className="font-jetbrains text-xs text-text-muted"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {card.cta && card.href ? (
-                    <Link
-                      to={card.href}
-                      className="text-sm font-medium text-bright-blue hover:text-deep-blue transition-colors"
-                    >
-                      {card.cta}
-                    </Link>
-                  ) : null}
-
-                  {'note' in card && card.note && (
-                    <p className="text-xs text-text-muted mt-3">{card.note}</p>
-                  )}
-
-                  {'state' in card && card.state && (
-                    <p className="font-jetbrains text-xs text-text-muted italic">
-                      {card.state}
+          <div className="relative">
+            <div className="grid md:grid-cols-2 gap-6 opacity-60">
+              {cards.map((card, i) => (
+                <ScrollReveal key={card.title} delay={i * 100}>
+                  <div
+                    className={`bg-white border border-[rgba(10,36,99,0.08)] rounded-xl p-8 lg:p-10 hover:-translate-y-1 hover:border-bright-blue hover:shadow-[0_12px_32px_rgba(10,36,99,0.08)] transition-all duration-250 h-full ${
+                      card.disabled ? 'opacity-70' : ''
+                    }`}
+                  >
+                    <card.icon className={`w-6 h-6 ${card.iconColor} mb-5`} />
+                    <h3 className="font-inter font-bold text-xl text-text-primary mb-3">
+                      {card.title}
+                    </h3>
+                    <p className="text-text-secondary text-[15px] leading-relaxed mb-5">
+                      {card.desc}
                     </p>
-                  )}
-                </div>
-              </ScrollReveal>
-            ))}
+
+                    {'subItems' in card && card.subItems && (
+                      <ul className="space-y-1 mb-5">
+                        {card.subItems.map((item) => (
+                          <li
+                            key={item}
+                            className="font-jetbrains text-xs text-text-muted"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {card.cta && card.href ? (
+                      <Link
+                        to={card.href}
+                        className="text-sm font-medium text-bright-blue hover:text-deep-blue transition-colors"
+                      >
+                        {card.cta}
+                      </Link>
+                    ) : null}
+
+                    {'note' in card && card.note && (
+                      <p className="text-xs text-text-muted mt-3">{card.note}</p>
+                    )}
+
+                    {'state' in card && card.state && (
+                      <p className="font-jetbrains text-xs text-text-muted italic">
+                        {card.state}
+                      </p>
+                    )}
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface-white/40 p-6">
+              <UnderConstruction dark={false} />
+            </div>
           </div>
         </div>
       </section>

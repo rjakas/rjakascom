@@ -115,39 +115,39 @@ export default function About() {
             <div className="space-y-8">
               <ScrollReveal>
                 <p className="text-text-primary leading-relaxed text-[17px]">
-                  I&rsquo;m the person who cleans the kitchen when nobody asked. I
+                  {/* I&rsquo;m the person who cleans the kitchen when nobody asked. I
                   live with five housemates, and the kitchen stays clean because I
                   keep it that way. Not because someone told me to &mdash; because
                   disorder bothers me, and order creates value. I bring that same
-                  energy to cloud infrastructure.
+                  energy to cloud infrastructure. */}
                 </p>
               </ScrollReveal>
 
               <ScrollReveal delay={150}>
                 <p className="text-text-primary leading-relaxed text-[17px]">
-                  I started in IT support, troubleshooting hardware under pressure.
+                  {/* I started in IT support, troubleshooting hardware under pressure.
                   Five years later I was designing AWS architectures for a Tier 1
                   bank. That progression taught me something: every system, at
                   every scale, deserves the same care. Understand it. Document it.
-                  Secure it. Automate it.
+                  Secure it. Automate it. */}
                 </p>
               </ScrollReveal>
 
               <ScrollReveal delay={300}>
                 <p className="text-text-primary leading-relaxed text-[17px]">
-                  I have ADHD. My brain is chaos &mdash; always moving, always
+                  {/* I have ADHD. My brain is chaos &mdash; always moving, always
                   connecting, always chasing the next idea. But my output is order.
                   I channel the chaos into structure: clean Terraform modules,
                   documented runbooks, reliable pipelines. The kitchen stays clean.
-                  The infrastructure stays boring. That&rsquo;s the job.
+                  The infrastructure stays boring. That&rsquo;s the job. */}
                 </p>
               </ScrollReveal>
 
               <ScrollReveal delay={450}>
                 <p className="text-text-primary leading-relaxed text-[17px] relative">
                   Outside of work I play guitar, draw, and stay active. The
-                  discipline of practice &mdash; whether it&rsquo;s a chord
-                  progression or a Kubernetes manifest &mdash; is the same. Show
+                  discipline of practice - whether it&rsquo;s a chord
+                  progression or a Kubernetes manifest - is the same. Show
                   up. Pay attention. Make it better than you found it. I&rsquo;m
                   also{' '}
                   <span
