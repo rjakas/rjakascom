@@ -1,34 +1,11 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Github, Menu, X, ChevronDown } from 'lucide-react';
+import { Github, Menu, X } from 'lucide-react';
 
-interface NavItem {
+interface NavLink {
   label: string;
-  desc?: string;
-  href?: string;
-  color?: string;
-  children?: NavItem[];
+  href: string;
 }
-
-type NavLink =
-  | {
-      label: string;
-      href: string;
-      dropdown?: never;
-      ref?: never;
-      open?: never;
-      setOpen?: never;
-      items?: never;
-    }
-  | {
-      label: string;
-      href?: never;
-      dropdown: true;
-      ref: React.RefObject<HTMLDivElement | null>;
-      open: boolean;
-      setOpen: (open: boolean) => void;
-      items: NavItem[];
-    };
 
 function getPageMode(pathname: string): 'order' | 'chaos' | 'neutral' {
   if (pathname === '/services' || pathname === '/contact') return 'order';
@@ -49,71 +26,16 @@ function scrambleText(text: string): string {
     .join('');
 }
 
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-');
-}
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [logoText, setLogoText] = useState('rjakas');
   const [isHoveringLogo, setIsHoveringLogo] = useState(false);
   const location = useLocation();
   const mode = getPageMode(location.pathname);
-  const servicesRef = useRef<HTMLDivElement>(null);
 
   const navLinks: NavLink[] = [
-    {
-      label: 'Services',
-      dropdown: true,
-      ref: servicesRef,
-      open: servicesOpen,
-      setOpen: setServicesOpen,
-      items: [
-        {
-          label: 'Cloud & Infrastructure',
-          // desc: 'Boring and stable',
-          href: `/services#${slugify('Cloud & Infrastructure')}`,
-          color: 'bright-blue',
-        },
-        {
-          label: 'DevOps & Automation',
-          // desc: 'Boring and stable',
-          href: `/services#${slugify('DevOps & Automation')}`,
-          color: 'bright-blue',
-        },
-        {
-          label: 'FinOps & Cloud Cost Optimization',
-          // desc: 'Boring and stable',
-          href: `/services#${slugify('FinOps & Cloud Cost Optimization')}`,
-          color: 'bright-blue',
-        },
-        {
-          label: 'Cybersecurity',
-          // desc: 'Boring and stable',
-          href: `/services#${slugify('Cybersecurity')}`,
-          color: 'bright-blue',
-        },
-        {
-          label: 'IT Support & Strategy',
-          // desc: 'Boring and stable',
-          href: `/services#${slugify('IT Support & Strategy')}`,
-          color: 'bright-blue',
-        },
-        {
-          label: 'AI incorporation & Improvement',
-          // desc: 'Boring and stable',
-          href: `/services#${slugify('AI incorporation & Improvement')}`,
-          color: 'bright-blue',
-        },
-      ],
-    },
+    { label: 'Services', href: '/services' },
     { label: 'Open Source', href: '/open-source' },
     { label: 'Resources', href: '/resources' },
     { label: 'About', href: '/about' },
@@ -128,21 +50,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
-    setServicesOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (
-        servicesRef.current &&
-        !servicesRef.current.contains(e.target as Node)
-      ) {
-        setServicesOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, []);
 
   useEffect(() => {
     if (!isHoveringLogo) {
@@ -201,78 +109,19 @@ export default function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) =>
-              link.dropdown ? (
-                <div key={link.label} ref={link.ref} className="relative">
-                  <button
-                    onClick={() => link.setOpen(!link.open)}
-                    className="flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white transition-colors uppercase tracking-wider"
-                  >
-                    {link.label}
-                    <ChevronDown
-                      className={`w-3 h-3 transition-transform ${link.open ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {link.open && (
-                    <div
-                      className={`absolute top-full mt-2 bg-deep-blue border border-white/10 rounded-lg shadow-xl py-2 ${link.label === 'Services' ? 'min-w-[420px]' : 'min-w-[280px]'}`}
-                    >
-                      {link.items?.map((item) => (
-                        <div key={item.label}>
-                          <Link
-                            to={item.href ?? '/'}
-                            className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 transition-colors"
-                            onClick={() => link.setOpen(false)}
-                          >
-                            {item.color ? (
-                              <span
-                                className={`w-2 h-2 rounded-full bg-${item.color}`}
-                              />
-                            ) : null}
-                            <div>
-                              <div className="text-sm text-white">
-                                {item.label}
-                              </div>
-                              {item.desc ? (
-                                <div className="text-xs text-white/40">
-                                  {item.desc}
-                                </div>
-                              ) : null}
-                            </div>
-                          </Link>
-                          {item.children && item.children.length > 0 && (
-                            <div className="border-l border-white/10 ml-6 mr-2 mb-1">
-                              {item.children.map((child) => (
-                                <Link
-                                  key={child.label}
-                                  to={child.href ?? '/'}
-                                  className="block px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors rounded"
-                                  onClick={() => link.setOpen(false)}
-                                >
-                                  {child.label}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  key={link.label}
-                  to={link.href ?? '/'}
-                  className={`text-sm font-medium uppercase tracking-wider transition-colors ${
-                    location.pathname === (link.href ?? '/')
-                      ? 'text-white border-b-2 border-bright-blue'
-                      : 'text-white/80 hover:text-white'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                to={link.href}
+                className={`text-sm font-medium uppercase tracking-wider transition-colors ${
+                  location.pathname === link.href
+                    ? 'text-white border-b-2 border-bright-blue'
+                    : 'text-white/80 hover:text-white'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
           {/* Right side */}

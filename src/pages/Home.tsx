@@ -200,7 +200,7 @@ function ServicesOverviewSection() {
                     key={item}
                     className="flex items-center gap-2 text-text-secondary text-sm"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-bright-blue" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-bright-blue flex-shrink-0 self-center" />
                     {item}
                   </li>
                 ))}
