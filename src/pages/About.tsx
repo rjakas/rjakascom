@@ -68,7 +68,6 @@ export default function About() {
                       alt="Renaldas Jakas"
                       className="w-full rounded-lg relative z-10"
                     />
-
                   </div>
 
                   {/* Hobby icons */}

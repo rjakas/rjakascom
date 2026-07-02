@@ -15,7 +15,8 @@ const pillars: Pillar[] = [
   {
     num: '01',
     title: 'Cloud Foundation',
-    subtitle: 'Design · Implementation · Troubleshooting · Improvement · Administration',
+    subtitle:
+      'Design · Implementation · Troubleshooting · Improvement · Administration',
     scope: [
       'Account/subscription structure',
       'Networking',
@@ -29,7 +30,8 @@ const pillars: Pillar[] = [
   {
     num: '02',
     title: 'Containers & Orchestration',
-    subtitle: 'Docker · Kubernetes:  Implementation · Troubleshooting · Administration · Improvement',
+    subtitle:
+      'Docker · Kubernetes:  Implementation · Troubleshooting · Administration · Improvement',
     scope: [
       'Container standards',
       'Cluster architecture',
@@ -41,7 +43,8 @@ const pillars: Pillar[] = [
   {
     num: '03',
     title: 'CI/CD Pipelines',
-    subtitle: 'Design · Implementation · Troubleshooting · Improvement · Administration',
+    subtitle:
+      'Design · Implementation · Troubleshooting · Improvement · Administration',
     scope: [
       'Pipeline design',
       'Environment promotion',
@@ -219,7 +222,9 @@ function ArchitectureDiagram() {
           <span className="font-jetbrains text-xs uppercase tracking-[0.08em] text-sky-blue block mb-1">
             Embedded across every layer
           </span>
-          <h4 className="font-inter font-bold text-lg">Security & Compliance</h4>
+          <h4 className="font-inter font-bold text-lg">
+            Security & Compliance
+          </h4>
         </div>
       </div>
 
@@ -304,7 +309,14 @@ function ArchitectureDiagram() {
         preserveAspectRatio="none"
       >
         <defs>
-          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <marker
+            id="arrowhead"
+            markerWidth="10"
+            markerHeight="7"
+            refX="9"
+            refY="3.5"
+            orient="auto"
+          >
             <polygon points="0 0, 10 3.5, 0 7" fill="#2563EB" />
           </marker>
         </defs>
@@ -355,10 +367,13 @@ function ArchitectureDiagram() {
               <span className="font-jetbrains text-xs uppercase tracking-[0.08em] text-bright-blue block mb-1">
                 Pillar 05 Governs all
               </span>
-              <h4 className="font-inter font-bold text-text-primary text-lg">FinOps</h4>
+              <h4 className="font-inter font-bold text-text-primary text-lg">
+                FinOps
+              </h4>
             </div>
             <p className="text-text-secondary text-sm text-center md:text-right max-w-md">
-              Cost visibility · Budgeting & forecasting · Optimization · Accountability
+              Cost visibility · Budgeting & forecasting · Optimization ·
+              Accountability
             </p>
           </div>
         </div>
@@ -392,7 +407,8 @@ function ArchitectureDiagram() {
         style={{ transitionDelay: '1500ms' }}
       >
         <p className="font-jetbrains text-xs text-text-muted">
-          Pillar 1 → Pillar 2 → Pillar 3 · Security & Compliance embedded · FinOps governs
+          Pillar 1 → Pillar 2 → Pillar 3 · Security & Compliance embedded ·
+          FinOps governs
         </p>
       </div>
     </div>
@@ -426,8 +442,9 @@ export default function Services() {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <ScrollReveal>
             <p className="text-lg lg:text-xl text-text-secondary leading-relaxed">
-              Infrastructure that stays reliable is built on layers. Each pillar supports the next.
-              Security is woven in, not bolted on. FinOps keeps the whole system honest.
+              Infrastructure that stays reliable is built on layers. Each pillar
+              supports the next. Security is woven in, not bolted on. FinOps
+              keeps the whole system honest.
             </p>
           </ScrollReveal>
         </div>
@@ -519,8 +536,8 @@ export default function Services() {
           </ScrollReveal>
           <ScrollReveal delay={150}>
             <p className="text-lg text-white/70 max-w-xl mx-auto mb-8 leading-relaxed">
-              I help teams design, implement, and run cloud foundations that are secure,
-              cost-aware, and built to last.
+              I help teams design, implement, and run cloud foundations that are
+              secure, cost-aware, and built to last.
             </p>
           </ScrollReveal>
           <ScrollReveal delay={300}>

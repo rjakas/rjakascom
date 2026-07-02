@@ -77,7 +77,7 @@ export default function OpenSource() {
       const newTexts: Record<string, string> = {};
       elements.forEach((el, idx) => {
         const key = `el-${idx}`;
-        const original = originalTexts[key];
+        const original = originalTexts[key]!;
         const revealed = Math.floor(
           (iteration / maxIterations) * original.length
         );
@@ -118,7 +118,7 @@ export default function OpenSource() {
         y: originY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        color: colors[Math.floor(Math.random() * colors.length)],
+        color: colors[Math.floor(Math.random() * colors.length)]!,
         size: 4 + Math.random() * 4,
         life: 1,
       };
@@ -130,7 +130,7 @@ export default function OpenSource() {
   // Toast micro-experience
   const triggerToast = useCallback(() => {
     const randomTip = tips[Math.floor(Math.random() * tips.length)];
-    setToast(randomTip);
+    setToast(randomTip ?? null);
     setTimeout(() => setToast(null), 5500);
   }, []);
 
