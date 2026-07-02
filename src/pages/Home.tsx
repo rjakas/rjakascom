@@ -122,9 +122,9 @@ function HeroSection() {
               Infrastructure that just works.
             </h1>
             <p className="text-lg text-white/75 max-w-[520px] mb-8 leading-relaxed">
-              I build, improve and secure cloud and on-premise platforms.  
-              Security-first, structure - always! For teams that can&apos;t afford
-              surprises.
+              I build, improve and secure cloud and on-premise platforms.
+              Security-first, structure - always! For teams that can&apos;t
+              afford surprises.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
@@ -137,7 +137,7 @@ function HeroSection() {
                 to="/open-source"
                 className="text-sky-blue hover:text-white transition-colors font-medium"
               >
-                See my open source 
+                See my open source
               </Link>
             </div>
           </div>
@@ -186,7 +186,8 @@ function ServicesOverviewSection() {
               </h3>
               <p className="text-text-secondary leading-relaxed mb-6">
                 Production-grade cloud infrastructure. Terraform. Kubernetes.
-                CI/CD. Security. FinOps. The boring stuff that keeps you shipping.
+                CI/CD. Security. FinOps. The boring stuff that keeps you
+                shipping.
               </p>
               <ul className="space-y-2 mb-8">
                 {[
@@ -194,7 +195,7 @@ function ServicesOverviewSection() {
                   'Container (docker), Container orchestration platform (Kubernetes) implementation troubleshooting, administration and improvement.',
                   'CI/CD Pipeline troubleshooting, design, implementation, improvement and administration.',
                   'Security and Compliance in each step and process rather considering it a separate practice.',
-                  'FinOps, because loosing money prevents you buying toys to your technical team.'
+                  'FinOps, because loosing money prevents you buying toys to your technical team.',
                 ].map((item) => (
                   <li
                     key={item}
