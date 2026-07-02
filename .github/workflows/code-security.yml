@@ -92,7 +92,7 @@ jobs:
   dependency-scan: 
     name: Trivy dependency vulnerability scan
     runs-on: ubuntu-latest
-    needs: secret-scan
+    needs: secrets-scan
     steps:
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -171,7 +171,7 @@ jobs:
   misconfig-scan:
     name: Trivy misconfiguration scan
     runs-on: ubuntu-latest
-    needs: secret-scan
+    needs: secrets-scan
     steps:
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -266,7 +266,7 @@ jobs:
   security-gate:
     name: Security Gate
     runs-on: ubuntu-latest
-    needs: [secret-scan, dependency-scan, misconfig-scan, docker-scan]
+    needs: [secrets-scan, dependency-scan, misconfig-scan, docker-scan]
     if: always()
     steps:
       - name: Download all artifacts
@@ -280,7 +280,7 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Scanner | Status |" >> $GITHUB_STEP_SUMMARY
           echo "|---------|--------|" >> $GITHUB_STEP_SUMMARY
-          echo "| TruffleHog (Secrets) | ${{ needs.secret-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| TruffleHog (Secrets) | ${{ needs.secrets-scan.result }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Trivy (Dependencies) | ${{ needs.dependency-scan.result }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Trivy (Misconfig) | ${{ needs.misconfig-scan.result }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Trivy (Docker) | ${{ needs.docker-scan.result }} |" >> $GITHUB_STEP_SUMMARY
@@ -289,7 +289,7 @@ jobs:
 
       - name: Fail if any critical job failed
         if: |
-          needs.secret-scan.result == 'failure' ||
+          needs.secrets-scan.result == 'failure' ||
           needs.dependency-scan.result == 'failure'
         run: |
           echo "::error::Critical security issues detected. Block deployment."
