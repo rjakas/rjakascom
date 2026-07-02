@@ -32,7 +32,7 @@ type NavLink =
 
 function getPageMode(pathname: string): 'order' | 'chaos' | 'neutral' {
   if (pathname === '/services' || pathname === '/contact') return 'order';
-  if (pathname === '/chaos') return 'chaos';
+  if (pathname === '/open-source') return 'chaos';
   return 'neutral';
 }
 
@@ -114,7 +114,7 @@ export default function Navbar() {
         },
       ],
     },
-    { label: 'Open Source', href: '/chaos' },
+    { label: 'Open Source', href: '/open-source' },
     { label: 'Resources', href: '/resources' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
@@ -320,8 +320,7 @@ export default function Navbar() {
           <nav className="flex flex-col items-center justify-center flex-1 gap-8">
             {[
               { label: 'Services', href: '/services' },
-              { label: 'Chaos', href: '/chaos' },
-              { label: 'Open Source', href: '/chaos' },
+              { label: 'Open Source', href: '/open-source' },
               { label: 'Resources', href: '/resources' },
               { label: 'About', href: '/about' },
               { label: 'Contact', href: '/contact' },

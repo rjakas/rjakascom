@@ -127,16 +127,16 @@ function HeroSection() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                to="/contact"
+                to="/services"
                 className="inline-flex items-center px-8 py-4 bg-bright-blue text-white font-inter font-semibold rounded-lg hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(37,99,235,0.25)] transition-all"
               >
-                Book a Technical Call
+                My Experience & Services
               </Link>
               <Link
-                to="/chaos"
+                to="/open-source"
                 className="text-sky-blue hover:text-white transition-colors font-medium"
               >
-                See my open source &rarr;
+                See my open source 
               </Link>
             </div>
           </div>
@@ -249,7 +249,7 @@ function ServicesOverviewSection() {
                 ))}
               </ul>
               <Link
-                to="/chaos"
+                to="/open-source"
                 className="inline-flex items-center text-chaos-amber font-medium hover:underline"
               >
                 Explore Open Source

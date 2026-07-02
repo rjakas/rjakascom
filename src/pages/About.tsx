@@ -69,27 +69,6 @@ export default function About() {
                       className="w-full rounded-lg relative z-10"
                     />
 
-                    {/* Elevates Teams Badge */}
-                    <div className="absolute -top-4 -right-4 z-20 group cursor-pointer">
-                      <div className="w-10 h-10 bg-bright-blue/15 hover:bg-bright-blue/30 rounded-full flex items-center justify-center transition-colors">
-                        <svg
-                          className="w-5 h-5 text-bright-blue"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M5 10l7-7m0 0l7 7m-7-7v18"
-                          />
-                        </svg>
-                      </div>
-                      <span className="absolute top-full mt-1 left-1/2 -translate-x-1/2 text-[11px] text-bright-blue whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                        Elevates teams
-                      </span>
-                    </div>
                   </div>
 
                   {/* Hobby icons */}

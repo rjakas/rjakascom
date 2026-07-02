@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 const links = [
   { path: '/home', label: 'rjakas.com', href: '/' },
   { path: '/services', label: 'What I do', href: '/services' },
-  { path: '/chaos', label: 'Open source', href: '/chaos' },
+  { path: '/open-source', label: 'Open source', href: '/open-source' },
   { path: '/about', label: 'The human', href: '/about' },
   { path: '/contact', label: 'Say hi', href: '/contact' },
 ];
@@ -50,7 +50,7 @@ export default function NotFound() {
       { delay: 5000, text: '' },
       { delay: 5200, text: '/home', color: '#22C55E', href: '/' },
       { delay: 5400, text: '/services', color: '#22C55E', href: '/services' },
-      { delay: 5600, text: '/chaos', color: '#22C55E', href: '/chaos' },
+      { delay: 5600, text: '/open-source', color: '#22C55E', href: '/open-source' },
       { delay: 5800, text: '/about', color: '#22C55E', href: '/about' },
       { delay: 6000, text: '/contact', color: '#22C55E', href: '/contact' },
     ];
