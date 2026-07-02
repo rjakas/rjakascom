@@ -157,7 +157,8 @@ export default function Terminal({
                 className="mt-1 transition-opacity duration-200"
                 style={{
                   color:
-                    currentCommand?.outputColors?.[i] ?? 'rgba(255,255,255,0.8)',
+                    currentCommand?.outputColors?.[i] ??
+                    'rgba(255,255,255,0.8)',
                 }}
               >
                 {line}
