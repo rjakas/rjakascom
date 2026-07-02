@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
-import UnderConstruction from '../components/UnderConstruction';
 
 const tips = [
   "Always test your backups. A backup you haven't tested is a prayer.",
@@ -11,6 +10,25 @@ const tips = [
   'Document the why, not just the what. Future you will thank present you.',
   'Secrets in repos are like tattoos. Easy to add, painful to remove.',
   'A 99.9% SLA gives you 8.76 hours of downtime per year. Spend them wisely.',
+];
+
+const repos = [
+  {
+    name: 'rjakascom',
+    desc: 'Personal website and portfolio: the very site you are browsing now.',
+    lang: 'TypeScript',
+    stars: 0,
+    updated: 'now',
+    hasDocs: false,
+  },
+  {
+    name: 'libvirt-golden-image-preparation',
+    desc: 'Shell toolkit to prepare libvirt/KVM golden images with Packer.',
+    lang: 'Shell',
+    stars: 0,
+    updated: 'recently',
+    hasDocs: true,
+  },
 ];
 
 interface Particle {
@@ -281,7 +299,73 @@ export default function OpenSource() {
             </p>
           </ScrollReveal>
 
-          <UnderConstruction />
+          {/* Table header */}
+          <ScrollReveal>
+            <div className="hidden md:grid grid-cols-[1.5fr_2.5fr_0.8fr_0.8fr_1fr_1fr] gap-4 pb-3 border-b border-chaos-amber/15">
+              <span className="font-inter text-xs font-semibold uppercase tracking-wider text-white/40">
+                Name
+              </span>
+              <span className="font-inter text-xs font-semibold uppercase tracking-wider text-white/40">
+                Description
+              </span>
+              <span className="font-inter text-xs font-semibold uppercase tracking-wider text-white/40">
+                Language
+              </span>
+              <span className="font-inter text-xs font-semibold uppercase tracking-wider text-white/40">
+                Stars
+              </span>
+              <span className="font-inter text-xs font-semibold uppercase tracking-wider text-white/40">
+                Updated
+              </span>
+              <span className="font-inter text-xs font-semibold uppercase tracking-wider text-white/40">
+                Docs
+              </span>
+            </div>
+          </ScrollReveal>
+
+          {/* Repo rows */}
+          <div>
+            {repos.map((repo, i) => (
+              <ScrollReveal key={repo.name} delay={i * 60}>
+                <div className="group grid grid-cols-1 md:grid-cols-[1.5fr_2.5fr_0.8fr_0.8fr_1fr_1fr] gap-2 md:gap-4 py-4 border-b border-chaos-amber/15 hover:bg-chaos-amber/5 transition-colors px-2 -mx-2 rounded">
+                  <a
+                    href={`https://github.com/rjakas/${repo.name}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-jetbrains text-[15px] text-chaos-amber hover:text-white transition-colors"
+                  >
+                    {repo.name}
+                  </a>
+                  <span
+                    className={`text-sm ${
+                      repo.hasDocs ? 'text-white/70' : 'text-white/40 italic'
+                    }`}
+                  >
+                    {repo.desc}
+                  </span>
+                  <span className="font-jetbrains text-xs text-white/30 bg-white/5 px-2 py-0.5 rounded-full w-fit">
+                    {repo.lang}
+                  </span>
+                  <span className="font-jetbrains text-xs text-white/40">
+                    &#9733; {repo.stars}
+                  </span>
+                  <span className="text-xs text-white/40">{repo.updated}</span>
+                  {repo.hasDocs ? (
+                    <Link
+                      to="/resources"
+                      className="text-[13px] font-medium text-sky-blue hover:underline transition-colors"
+                    >
+                      Read docs &rarr;
+                    </Link>
+                  ) : (
+                    <span className="text-xs text-white/40 italic">
+                      Docs coming soon
+                    </span>
+                  )}
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
 
