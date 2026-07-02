@@ -259,7 +259,7 @@ const metrics = [
   { value: 5, suffix: '+', label: 'Years in infrastructure' },
   { value: 5, suffix: '', label: 'Companies Accelerated' },
   { value: 99.0, suffix: '%', label: 'Uptime delivered', decimal: true },
-  { value: '0', suffix: '', label: 'Downtimes I caused', isZero: true },
+  { value: 0, suffix: '', label: 'Downtimes I caused', isZero: true },
 ];
 
 function MetricsSection() {
@@ -328,7 +328,7 @@ function MetricsSection() {
                   <span>0</span>
                 ) : (
                   <>
-                    {m.decimal ? counts[i].toFixed(1) : counts[i]}
+                    {m.decimal ? counts[i]!.toFixed(1) : counts[i]!}
                     {m.suffix}
                   </>
                 )}
