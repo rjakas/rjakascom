@@ -76,10 +76,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 h-[72px] flex items-center transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 h-[72px] flex items-center border-b transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
-            ? 'bg-[rgba(10,36,99,0.95)] backdrop-blur-xl shadow-lg border-b border-white/[0.06]'
-            : 'bg-transparent'
+            ? 'bg-[rgba(10,36,99,0.95)] backdrop-blur-xl shadow-lg border-white/[0.06]'
+            : 'bg-transparent border-transparent'
         }`}
       >
         <div className="w-full max-w-7xl mx-auto px-6 flex items-center justify-between">
