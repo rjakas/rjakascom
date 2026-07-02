@@ -23,7 +23,6 @@ permissions:
 # Trivy was compromised in 2026.
 
 env:
-  NODE_VERSION: '20'
   TRIVY_VERSION: '0.69.3'
   TRIVY_ACTION_SHA: '57a97c7e7821a5776cebc9bb87c984fa69cba8f1'  # v0.35.0
   TRUFFLEHOG_SHA: 'a19d3bf1e9f5c53dbba0e4d0a0a8a0f0f0f0f0f0'   # Use latest verified SHA
@@ -97,23 +96,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
-
-      - name: Generate lock file (if missing)
-        run: |
-          if [ ! -f package-lock.json ] && [ ! -f yarn.lock ] && [ ! -f pnpm-lock.yaml ]; then
-            npm ci --ignore-scripts 2>/dev/null || npm install --package-lock-only --ignore-scripts
-          fi
-
       - name: Cache Trivy DB
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684  # v4.2.3
         with:
           path: ~/.cache/trivy
-          key: trivy-db-${{ runner.os }}-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}
+          key: trivy-db-${{ runner.os }}-${{ hashFiles('**/bun.lock') }}
           restore-keys: |
             trivy-db-${{ runner.os }}-
 
@@ -153,7 +140,7 @@ jobs:
 
       - name: Upload SARIF to GitHub Security tab
         uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b  # v3.28.17
-        if: always()
+        if: always() && hashFiles('trivy-deps.sarif') != ''
         with:
           sarif_file: trivy-deps.sarif
           category: trivy-dependencies
@@ -209,7 +196,7 @@ jobs:
 
       - name: Upload SARIF to GitHub Security tab
         uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b
-        if: always()
+        if: always() && hashFiles('trivy-config.sarif') != ''
         with:
           sarif_file: trivy-config.sarif
           category: trivy-misconfig
@@ -256,7 +243,7 @@ jobs:
           retention-days: 30
 
       - name: Upload SARIF to GitHub Security tab
-        if: steps.check-dockerfile.outputs.exists == 'true' && always()
+        if: steps.check-dockerfile.outputs.exists == 'true' && always() && hashFiles('trivy-image.sarif') != ''
         uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b
         with:
           sarif_file: trivy-image.sarif
