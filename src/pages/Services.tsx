@@ -29,7 +29,7 @@ const pillars: Pillar[] = [
   {
     num: '02',
     title: 'Containers & Orchestration',
-    subtitle: 'Docker · Kubernetes — Implementation · Troubleshooting · Administration · Improvement',
+    subtitle: 'Docker · Kubernetes:  Implementation · Troubleshooting · Administration · Improvement',
     scope: [
       'Container standards',
       'Cluster architecture',
@@ -55,7 +55,7 @@ const crossCutting = [
   {
     num: '04',
     title: 'Security & Compliance',
-    subtitle: 'Embedded across Pillars 1–3, not a separate practice',
+    subtitle: 'Embedded across Pillars 1 to 3, not a separate practice',
     scope: [
       'Encrypted-by-default',
       'Least-privilege IAM',
@@ -353,7 +353,7 @@ function ArchitectureDiagram() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-center md:text-left">
               <span className="font-jetbrains text-xs uppercase tracking-[0.08em] text-bright-blue block mb-1">
-                05 — Governs all
+                Pillar 05 Governs all
               </span>
               <h4 className="font-inter font-bold text-text-primary text-lg">FinOps</h4>
             </div>
@@ -410,13 +410,13 @@ export default function Services() {
         />
         <div className="relative z-10 text-center px-6 py-16">
           <span className="inline-block font-jetbrains text-xs font-medium uppercase tracking-[0.08em] text-bright-blue mb-4">
-            Consultancy Services
+            Services
           </span>
           <h1
             className="font-satoshi font-bold text-white"
             style={{ fontSize: 'clamp(36px, 5vw, 48px)' }}
           >
-            Cloud Foundation — Core Pillars
+            The Core Pillars of Cloud Foundation
           </h1>
         </div>
       </section>
