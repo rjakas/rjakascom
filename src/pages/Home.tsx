@@ -408,13 +408,23 @@ function CTASection() {
               renaldasjakas@gmail.com
             </a>
             <span className="text-white/20">&middot;</span>
-            <span className="hover:text-white transition-colors cursor-pointer">
+            <a
+              href="https://www.linkedin.com/in/renaldas-jakas-82b064200/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors cursor-pointer"
+            >
               LinkedIn
-            </span>
+            </a>
             <span className="text-white/20">&middot;</span>
-            <span className="hover:text-white transition-colors cursor-pointer">
+            <a
+              href="https://github.com/rjakas"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors cursor-pointer"
+            >
               GitHub
-            </span>
+            </a>
           </div>
         </ScrollReveal>
       </div>

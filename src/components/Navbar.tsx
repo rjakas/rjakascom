@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Github, Menu, X } from 'lucide-react';
+import { Github, Linkedin, Menu, X } from 'lucide-react';
 
 interface NavLink {
   label: string;
@@ -133,6 +133,14 @@ export default function Navbar() {
               className="flex items-center px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all hover:scale-[1.02]"
             >
               <Github className="w-4 h-4" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/renaldas-jakas-82b064200/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all hover:scale-[1.02]"
+            >
+              <Linkedin className="w-4 h-4" />
             </a>
             <Link
               to="/contact"
