@@ -29,6 +29,14 @@ const repos = [
     updated: 'recently',
     hasDocs: true,
   },
+  {
+    name: 'terraform-aws-modules',
+    desc: 'Reusable Terraform modules for AWS infrastructure.',
+    lang: 'Terraform',
+    stars: 0,
+    updated: 'recently',
+    hasDocs: true,
+  },
 ];
 
 interface Particle {
@@ -343,7 +351,7 @@ export default function OpenSource() {
                   >
                     {repo.desc}
                   </span>
-                  <span className="font-jetbrains text-xs text-white/30 bg-white/5 px-2 py-0.5 rounded-full w-fit">
+                  <span className="inline-flex items-center justify-center h-6 px-3 font-jetbrains text-xs text-white/30 bg-white/5 rounded-full">
                     {repo.lang}
                   </span>
                   <span className="font-jetbrains text-xs text-white/40">
