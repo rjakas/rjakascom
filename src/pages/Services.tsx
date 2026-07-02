@@ -87,25 +87,25 @@ const processSteps = [
   {
     num: '01',
     title: 'Discovery',
-    duration: '1 - 2 weeks',
+    duration: '1 to 2 weeks',
     desc: 'Audit current infrastructure. Identify risks, debt, and quick wins. Document everything.',
   },
   {
     num: '02',
     title: 'Design',
-    duration: '2-3 weeks',
+    duration: '2 to 3 weeks',
     desc: 'Architecture diagrams. Security model. Cost projections. The plan you can show your board.',
   },
   {
     num: '03',
     title: 'Implementation',
-    duration: '8-16 weeks',
+    duration: '8 to 16 weeks',
     desc: 'Terraform modules. CI/CD pipelines. Security hardening. Weekly demos, not surprises.',
   },
   {
     num: '04',
     title: 'Handover',
-    duration: '2-4 weeks',
+    duration: '2 to 4 weeks',
     desc: "Knowledge transfer. Runbooks. Training. You own it when I leave \u2014 but I'm available.",
   },
 ];

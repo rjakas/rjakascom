@@ -122,10 +122,9 @@ function HeroSection() {
               Infrastructure that just works.
             </h1>
             <p className="text-lg text-white/75 max-w-[520px] mb-8 leading-relaxed">
-              
-              {/* I 
-              I build and harden AWS and Kubernetes platforms. Security-first.
-              Structure always. For teams that can&apos;t afford surprises. */}
+              I build, improve and secure cloud and on-premise platforms.  
+              Security-first, structure - always! For teams that can&apos;t afford
+              surprises.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
@@ -180,25 +179,22 @@ function ServicesOverviewSection() {
         </ScrollReveal>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {/* Order Card */}
           <ScrollReveal delay={100}>
             <div className="group bg-white border-2 border-deep-blue rounded-xl p-10 md:p-12 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(10,36,99,0.08)] transition-all duration-250 h-full">
-              {/* <span className="inline-block font-jetbrains text-sm font-medium bg-deep-blue text-white px-3 py-1 rounded mb-6">
-                ORDER
-              </span> */}
               <h3 className="font-inter font-bold text-2xl text-text-primary mb-3">
-                Consultancy Services
+                My Services
               </h3>
               <p className="text-text-secondary leading-relaxed mb-6">
                 Production-grade cloud infrastructure. Terraform. Kubernetes.
-                CI/CD. Security. The boring stuff that keeps you shipping.
+                CI/CD. Security. FinOps. The boring stuff that keeps you shipping.
               </p>
               <ul className="space-y-2 mb-8">
                 {[
-                  'Cloud Foundation & Architecture',
-                  'Kubernetes Operations (EKS)',
-                  'CI/CD Pipeline Design',
-                  'Security & Compliance',
+                  'Cloud foundation troubleshooting, design, implementation, improvement and administration.',
+                  'Container (docker), Container orchestration platform (Kubernetes) implementation troubleshooting, administration and improvement.',
+                  'CI/CD Pipeline troubleshooting, design, implementation, improvement and administration.',
+                  'Security and Compliance in each step and process rather considering it a separate practice.',
+                  'FinOps, because loosing money prevents you buying toys to your technical team.'
                 ].map((item) => (
                   <li
                     key={item}
@@ -218,15 +214,8 @@ function ServicesOverviewSection() {
             </div>
           </ScrollReveal>
 
-          {/* Chaos Card */}
           <ScrollReveal delay={200}>
             <div className="group bg-terminal-black border-2 border-chaos-amber rounded-xl p-10 md:p-12 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(245,158,11,0.15)] transition-all duration-250 h-full relative">
-              {/* <span
-                className="inline-block font-jetbrains text-sm font-medium bg-chaos-amber text-terminal-black px-3 py-1 rounded mb-6"
-                style={{ marginTop: '-4px' }}
-              >
-                CHAOS
-              </span> */}
               <h3 className="font-inter font-bold text-2xl text-white mb-3">
                 Open Source & Experiments
               </h3>
@@ -267,7 +256,7 @@ function ServicesOverviewSection() {
 /* ─────────── Metrics Section ─────────── */
 const metrics = [
   { value: 5, suffix: '+', label: 'Years in infrastructure' },
-  { value: 3, suffix: '', label: 'Companies Accelerated' },
+  { value: 5, suffix: '', label: 'Companies Accelerated' },
   { value: 99.0, suffix: '%', label: 'Uptime delivered', decimal: true },
   { value: '0', suffix: '', label: 'Downtimes I caused', isZero: true },
 ];
@@ -437,25 +426,25 @@ const processSteps = [
   {
     num: '01',
     title: 'Discovery',
-    duration: '1-2 weeks',
+    duration: '1 to 2 weeks',
     desc: 'Audit current infrastructure. Identify risks, debt, and quick wins. Document everything.',
   },
   {
     num: '02',
     title: 'Design',
-    duration: '2-3 weeks',
+    duration: '2 to 3 weeks',
     desc: 'Architecture diagrams. Security model. Cost projections. The plan you can show your board.',
   },
   {
     num: '03',
     title: 'Implementation',
-    duration: '8-16 weeks',
+    duration: '8 to 16 weeks',
     desc: 'Terraform modules. CI/CD pipelines. Security hardening. Weekly demos, not surprises.',
   },
   {
     num: '04',
     title: 'Handover',
-    duration: '2-4 weeks',
+    duration: '2 to 4 weeks',
     desc: "Knowledge transfer. Runbooks. Training. You own it when I leave - but I'm available.",
   },
 ];
