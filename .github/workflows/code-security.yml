@@ -25,7 +25,7 @@ permissions:
 env:
   NODE_VERSION: '20'
   TRIVY_VERSION: '0.69.3'
-  TRIVY_ACTION_SHA: '18f8670abac9e6e6ad9d16c5f7cf000c5977dda0'  # v0.35.0
+  TRIVY_ACTION_SHA: '57a97c7e7821a5776cebc9bb87c984fa69cba8f1'  # v0.35.0
   TRUFFLEHOG_SHA: 'a19d3bf1e9f5c53dbba0e4d0a0a8a0f0f0f0f0f0'   # Use latest verified SHA
 
 jobs:
@@ -118,7 +118,7 @@ jobs:
             trivy-db-${{ runner.os }}-
 
       - name: Trivy - Scan dependencies (filesystem)
-        uses: aquasecurity/trivy-action@18f8670abac9e6e6ad9d16c5f7cf000c5977dda0  # v0.35.0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1  # v0.35.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -131,7 +131,7 @@ jobs:
           # Use .trivyignore for false positives
 
       - name: Trivy - Scan dependencies (JSON report)
-        uses: aquasecurity/trivy-action@18f8670abac9e6e6ad9d16c5f7cf000c5977dda0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -143,7 +143,7 @@ jobs:
 
       - name: Upload Trivy Dependency Report
         if: always()
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf47
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
           name: trivy-dependency-report
           path: |
@@ -152,14 +152,14 @@ jobs:
           retention-days: 30
 
       - name: Upload SARIF to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@601aefe8f4b1b50edde166b2de63b46e853c0e9f  # v3.28.17
+        uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b  # v3.28.17
         if: always()
         with:
           sarif_file: trivy-deps.sarif
           category: trivy-dependencies
 
       - name: Fail on CRITICAL vulnerabilities
-        uses: aquasecurity/trivy-action@18f8670abac9e6e6ad9d16c5f7cf000c5977dda0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -177,7 +177,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Trivy - Scan misconfigurations
-        uses: aquasecurity/trivy-action@18f8670abac9e6e6ad9d16c5f7cf000c5977dda0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           scan-type: 'config'
           scan-ref: '.'
@@ -188,7 +188,7 @@ jobs:
           # Scans: Dockerfile, docker-compose, k8s manifests, Terraform, etc.
 
       - name: Trivy - Misconfig JSON report
-        uses: aquasecurity/trivy-action@18f8670abac9e6e6ad9d16c5f7cf000c5977dda0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           scan-type: 'config'
           scan-ref: '.'
@@ -199,7 +199,7 @@ jobs:
 
       - name: Upload Trivy Config Report
         if: always()
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf47
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
           name: trivy-config-report
           path: |
@@ -208,7 +208,7 @@ jobs:
           retention-days: 30
 
       - name: Upload SARIF to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@601aefe8f4b1b50edde166b2de63b46e853c0e9f
+        uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b
         if: always()
         with:
           sarif_file: trivy-config.sarif
@@ -239,7 +239,7 @@ jobs:
 
       - name: Trivy - Scan Docker image
         if: steps.check-dockerfile.outputs.exists == 'true'
-        uses: aquasecurity/trivy-action@18f8670abac9e6e6ad9d16c5f7cf000c5977dda0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           image-ref: 'app-security-scan:${{ github.sha }}'
           format: 'sarif'
@@ -249,7 +249,7 @@ jobs:
 
       - name: Upload Docker Scan Report
         if: steps.check-dockerfile.outputs.exists == 'true' && always()
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf47
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
           name: trivy-docker-report
           path: trivy-image.sarif
@@ -257,7 +257,7 @@ jobs:
 
       - name: Upload SARIF to GitHub Security tab
         if: steps.check-dockerfile.outputs.exists == 'true' && always()
-        uses: github/codeql-action/upload-sarif@601aefe8f4b1b50edde166b2de63b46e853c0e9f
+        uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b
         with:
           sarif_file: trivy-image.sarif
           category: trivy-docker
@@ -270,7 +270,7 @@ jobs:
     if: always()
     steps:
       - name: Download all artifacts
-        uses: actions/download-artifact@95815c38cf2e2169469d0a36e9f1827e0c9af84d  # v4.2.1
+        uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e  # v4.2.1
         with:
           path: security-reports
 
