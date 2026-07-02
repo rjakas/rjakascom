@@ -1,4 +1,4 @@
-name: Security & Lint Scan
+name: Code Quality Checks - Types, Linting, Formatting
 
 
 on: 
@@ -38,6 +38,25 @@ jobs:
       
       - run: bun install --frozen-lockfile
       - run: bunx tsc --noEmit --pretty false
+  lint:
+    name: ESLint Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lockb', 'package.json') }}
+          restore-keys: ${{ runner.os }}-bun-
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+
+
 # jobs:
   
   # eslint:
