@@ -92,23 +92,21 @@ export default function About() {
             {/* Text Column */}
             <div className="space-y-8">
               <ScrollReveal>
-                <p className="text-text-primary leading-relaxed text-[17px]">
-                </p>
+                <p className="text-text-primary leading-relaxed text-[17px]"></p>
               </ScrollReveal>
 
               <ScrollReveal delay={150}>
                 <p className="text-text-primary leading-relaxed text-[17px]">
-                  I started in IT support, troubleshooting hardware under pressure.
-                  Five years later I was designing AWS architectures for a Tier 1
-                  bank. That progression taught me something: every system, at
-                  every scale, deserves the same care. Understand it. Document it.
-                  Secure it. Automate it.
+                  I started in IT support, troubleshooting hardware under
+                  pressure. Five years later I was designing AWS architectures
+                  for a Tier 1 bank. That progression taught me something: every
+                  system, at every scale, deserves the same care. Understand it.
+                  Document it. Secure it. Automate it.
                 </p>
               </ScrollReveal>
 
               <ScrollReveal delay={300}>
-                <p className="text-text-primary leading-relaxed text-[17px]">
-                </p>
+                <p className="text-text-primary leading-relaxed text-[17px]"></p>
               </ScrollReveal>
 
               <ScrollReveal delay={450}>
