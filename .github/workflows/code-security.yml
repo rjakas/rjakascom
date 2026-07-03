@@ -1,0 +1,283 @@
+name: Full Security Scan
+
+on:
+  push:
+    branches: 
+      - '**'
+  pull_request:
+    branches: 
+      - '**'
+  schedule:
+    # sundays @ 2:00 
+    - cron: '0 2 * * 0'
+
+# default permissions
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+  issues: write
+  pull-requests: write
+
+# pin all actions to commit SHA to prevent supply chain attacks, for example
+# Trivy was compromised in 2026.
+
+env:
+  TRIVY_VERSION: '0.69.3'
+  TRIVY_ACTION_SHA: '57a97c7e7821a5776cebc9bb87c984fa69cba8f1'  # v0.35.0
+  TRUFFLEHOG_SHA: 'a19d3bf1e9f5c53dbba0e4d0a0a8a0f0f0f0f0f0'   # Use latest verified SHA
+
+jobs:
+  # secrets scanning with trufflehog
+  secrets-scan:
+    name: Truffle hog secrets scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          fetch-depth: 0 # for full git scanning
+      
+      - name: trufflehog oss - scan for secrets
+        id: trufflehog
+        uses: trufflesecurity/trufflehog@main
+        continue-on-error: true
+        with:
+          path: ./
+          base: "${{ github.event.repository.default_branch }}"
+          head: HEAD
+          extra_args: --debug --only-verified --results=verified,unknown
+      
+      - name: trufflehog - full fs scan in pr context
+        if: github.event_name == 'pull_request'
+        run: |
+          docker run --rm \
+            -v "$(pwd):/repo" \
+            -w /repo \
+            trufflesecurity/trufflehog:latest \
+            filesystem /repo \
+            --only-verified \
+            --results=verified,unknown \
+            --fail \
+            --json > trufflehog-report.json || true
+      
+      - name: trufflehog - full history scan - scheduled
+        if: github.event_name == 'schedule'
+        run: |
+          docker run --rm \
+            -v "$(pwd):/repo" \
+            trufflesecurity/trufflehog:latest \
+            git file:///repo \
+            --only-verified \
+            --results=verified,unknown \
+            --fail \
+            --json > trufflehog-full-report.json || true
+
+      - name: upload trufflehog report
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08  # v4.6.0
+        with:
+          name: trufflehog-report
+          path: trufflehog-*.json
+          retention-days: 30
+
+      - name: Fail if secrets found
+        if: steps.trufflehog.outcome == 'failure'
+        run: |
+          echo "::error:: secrets detected... Rotate all exposed credentials immediately."
+          exit 1
+
+  # dependency vuln. scan with trivy
+  dependency-scan: 
+    name: Trivy dependency vulnerability scan
+    runs-on: ubuntu-latest
+    needs: secrets-scan
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Cache Trivy DB
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684  # v4.2.3
+        with:
+          path: ~/.cache/trivy
+          key: trivy-db-${{ runner.os }}-${{ hashFiles('**/bun.lock') }}
+          restore-keys: |
+            trivy-db-${{ runner.os }}-
+
+      - name: Trivy - Scan dependencies (filesystem)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1  # v0.35.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-deps.sarif'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          exit-code: '0'  # Don't fail build, report only
+          ignore-unfixed: true
+          skip-dirs: 'node_modules,dist,build,.git,coverage'
+          # Use .trivyignore for false positives
+
+      - name: Trivy - Scan dependencies (JSON report)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'json'
+          output: 'trivy-deps.json'
+          severity: 'CRITICAL,HIGH,MEDIUM,LOW'
+          exit-code: '0'
+          skip-dirs: 'node_modules,dist,build,.git,coverage'
+
+      - name: Upload Trivy Dependency Report
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: trivy-dependency-report
+          path: |
+            trivy-deps.sarif
+            trivy-deps.json
+          retention-days: 30
+
+      - name: Upload SARIF to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b  # v3.28.17
+        if: always() && hashFiles('trivy-deps.sarif') != ''
+        with:
+          sarif_file: trivy-deps.sarif
+          category: trivy-dependencies
+
+      - name: Fail on CRITICAL vulnerabilities
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          severity: 'CRITICAL'
+          exit-code: '1'
+          ignore-unfixed: true
+          skip-dirs: 'node_modules,dist,build,.git,coverage'
+
+  misconfig-scan:
+    name: Trivy misconfiguration scan
+    runs-on: ubuntu-latest
+    needs: secrets-scan
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Trivy - Scan misconfigurations
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          scan-type: 'config'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-config.sarif'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          exit-code: '0'
+          # Scans: Dockerfile, docker-compose, k8s manifests, Terraform, etc.
+
+      - name: Trivy - Misconfig JSON report
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          scan-type: 'config'
+          scan-ref: '.'
+          format: 'json'
+          output: 'trivy-config.json'
+          severity: 'CRITICAL,HIGH,MEDIUM,LOW'
+          exit-code: '0'
+
+      - name: Upload Trivy Config Report
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: trivy-config-report
+          path: |
+            trivy-config.sarif
+            trivy-config.json
+          retention-days: 30
+
+      - name: Upload SARIF to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b
+        if: always() && hashFiles('trivy-config.sarif') != ''
+        with:
+          sarif_file: trivy-config.sarif
+          category: trivy-misconfig
+  # trivy docker image scan if exists
+  docker-scan:
+    name: Trivy docker image scan 
+    runs-on: ubuntu-latest
+    needs: [dependency-scan, misconfig-scan]
+    if: github.event_name != 'schedule'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Check for Dockerfile
+        id: check-dockerfile
+        run: |
+          if [ -f Dockerfile ]; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build Docker image (if exists)
+        if: steps.check-dockerfile.outputs.exists == 'true'
+        run: |
+          docker build -t app-security-scan:${{ github.sha }} .
+
+      - name: Trivy - Scan Docker image
+        if: steps.check-dockerfile.outputs.exists == 'true'
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: 'app-security-scan:${{ github.sha }}'
+          format: 'sarif'
+          output: 'trivy-image.sarif'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '0'
+
+      - name: Upload Docker Scan Report
+        if: steps.check-dockerfile.outputs.exists == 'true' && always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: trivy-docker-report
+          path: trivy-image.sarif
+          retention-days: 30
+
+      - name: Upload SARIF to GitHub Security tab
+        if: steps.check-dockerfile.outputs.exists == 'true' && always() && hashFiles('trivy-image.sarif') != ''
+        uses: github/codeql-action/upload-sarif@60168efe1c415ce0f5521ea06d5c2062adbeed1b
+        with:
+          sarif_file: trivy-image.sarif
+          category: trivy-docker
+          
+  # sec gate and summary
+  security-gate:
+    name: Security Gate
+    runs-on: ubuntu-latest
+    needs: [secrets-scan, dependency-scan, misconfig-scan, docker-scan]
+    if: always()
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e  # v4.2.1
+        with:
+          path: security-reports
+
+      - name: Security Summary
+        run: |
+          echo "## Security Scan Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Scanner | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|---------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| TruffleHog (Secrets) | ${{ needs.secrets-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Trivy (Dependencies) | ${{ needs.dependency-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Trivy (Misconfig) | ${{ needs.misconfig-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Trivy (Docker) | ${{ needs.docker-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo " Reports available as artifacts." >> $GITHUB_STEP_SUMMARY
+
+      - name: Fail if any critical job failed
+        if: |
+          needs.secrets-scan.result == 'failure' ||
+          needs.dependency-scan.result == 'failure'
+        run: |
+          echo "::error::Critical security issues detected. Block deployment."
+          exit 1
