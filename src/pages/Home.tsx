@@ -4,7 +4,7 @@ import Terminal from '../components/Terminal';
 import ScrollReveal from '../components/ScrollReveal';
 import ProcessTimeline from '../components/ProcessTimeline';
 
-/* ─────────── Hero Section ─────────── */
+{/* Hero Section */}
 function HeroSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
@@ -161,7 +161,7 @@ function HeroSection() {
   );
 }
 
-/* ─────────── Services Overview Section ─────────── */
+{/*  Services Overview Section  */}
 function ServicesOverviewSection() {
   return (
     <section className="bg-surface-white py-24 lg:py-32">
@@ -254,7 +254,7 @@ function ServicesOverviewSection() {
   );
 }
 
-/* ─────────── Metrics Section ─────────── */
+{/*  Metrics Section  */}
 const metrics = [
   { value: 5, suffix: '+', label: 'Years in infrastructure' },
   { value: 5, suffix: '', label: 'Companies Accelerated' },
@@ -344,7 +344,7 @@ function MetricsSection() {
   );
 }
 
-/* ─────────── CTA Section ─────────── */
+{/*  CTA Section */}
 function CTASection() {
   return (
     <section className="relative bg-deep-blue py-32 lg:py-40 overflow-hidden">
@@ -460,7 +460,7 @@ const processSteps = [
   },
 ];
 
-/* ─────────── Home Page ─────────── */
+{/*  Home Page  */}
 export default function Home() {
   return (
     <>
